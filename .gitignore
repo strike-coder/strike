@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.turbo/
+.dev.vars
+.env
+.env.*
+*.key
+secrets*
+contracts/out/
+contracts/cache/
+contracts/broadcast/*/31337/
+deployments/*.private.json
+**/.shot.tmp.mjs
+contracts/broadcast/
+contracts/lib/
