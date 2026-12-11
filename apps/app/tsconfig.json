@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "noEmit": true, "resolveJsonModule": true, "types": ["vite/client"], "noUncheckedIndexedAccess": false },
+  "include": ["src"]
+}

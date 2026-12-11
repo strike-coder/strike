@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" width="64" height="64"><defs><clipPath id="strike-round"><circle cx="32" cy="32" r="32"/></clipPath></defs><g clip-path="url(#strike-round)"><svg xmlns="http://www.w3.org/2000/svg" fill="none" x="0" y="0" width="64" height="64" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet">
+    <g clip-path="url(#LINK__a)">
+        <path fill="#2E61DE" d="M24 0H0v24h24z"/>
+        <path fill="#fff" d="m12 4 6.43 3.851v7.794L11.082 20v-1.098l-5.496-3.285-.016-7.72zm.008 13.316 4.585-2.715V8.894l-4.592-2.748L7.408 8.93v5.644z"/>
+    </g>
+    <defs>
+        <clipPath id="LINK__a">
+            <path fill="#fff" d="M0 0h24v24H0z"/>
+        </clipPath>
+    </defs>
+</svg></g></svg>

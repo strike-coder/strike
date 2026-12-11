@@ -1,0 +1,122 @@
+[
+  {
+    "id": "c57ca95b47569778a828d19178114f4db188b89b763c899ba0be274e97267d96",
+    "name": "MetaMask",
+    "logo": "/wallets/metamask.png",
+    "native": "metamask://",
+    "universal": "https://metamask.app.link",
+    "rdns": "io.metamask",
+    "ios": "https://apps.apple.com/us/app/metamask/id1438144202",
+    "android": "https://play.google.com/store/apps/details?id=io.metamask"
+  },
+  {
+    "id": "4622a2b2d6af1c9844944291e5e7351a6aa24cd7b23099efac1b2fd875da31a0",
+    "name": "Trust Wallet",
+    "logo": "/wallets/trust-wallet.png",
+    "native": "trust://",
+    "universal": "https://link.trustwallet.com",
+    "rdns": "com.trustwallet.app",
+    "ios": "https://apps.apple.com/app/apple-store/id1288339409",
+    "android": "https://play.google.com/store/apps/details?id=com.wallet.crypto.trustapp"
+  },
+  {
+    "id": "18388be9ac2d02726dbac9777c96efaac06d744b2f6d580fccdd4127a6d01fd1",
+    "name": "Rabby",
+    "logo": "/wallets/rabby.png",
+    "native": "rabby://",
+    "universal": null,
+    "rdns": "io.rabby",
+    "ios": "https://apps.apple.com/us/app/rabby-wallet-crypto-evm/id6474381673",
+    "android": "https://play.google.com/store/apps/details?id=com.debank.rabbymobile"
+  },
+  {
+    "id": "fd20dc426fb37566d803205b19bbc1d4096b248ac04548e3cfb6b3a38bd033aa",
+    "name": "Base (formerly Coinbase Wallet)",
+    "logo": "/wallets/coinbase-wallet.jpg",
+    "native": null,
+    "universal": null,
+    "rdns": "com.coinbase.wallet",
+    "ios": "https://apps.apple.com/app/apple-store/id1278383455",
+    "android": "https://play.google.com/store/apps/details?id=org.toshi"
+  },
+  {
+    "id": "1ae92b26df02f0abca6304df07debccd18262fdf5fe82daa81593582dac9a369",
+    "name": "Rainbow",
+    "logo": "/wallets/rainbow.png",
+    "native": "rainbow://",
+    "universal": "https://rnbwapp.com",
+    "rdns": "me.rainbow",
+    "ios": "https://apps.apple.com/app/apple-store/id1457119021?pt=119997837&ct=wc&mt=8",
+    "android": "https://play.google.com/store/apps/details?id=me.rainbow&referrer=utm_source%3Dwc%26utm_medium%3Dconnector%26utm_campaign%3Dwc"
+  },
+  {
+    "id": "971e689d0a5be527bac79629b4ee9b925e82208e5168b733496a09c0faed0709",
+    "name": "OKX Wallet",
+    "logo": "/wallets/okx-wallet.png",
+    "native": "okex://main",
+    "universal": "https://www.okx.com/download?appendQuery=true&deeplink=okx://web3/wallet/walletConnect",
+    "rdns": "com.okex.wallet",
+    "ios": "https://apps.apple.com/us/app/okx-buy-bitcoin-eth-crypto/id1327268470",
+    "android": "https://play.google.com/store/apps/details?id=com.okinc.okex.gp"
+  },
+  {
+    "id": "38f5d18bd8522c244bdd70cb4a68e0e718865155811c043f052fb9f1c51de662",
+    "name": "Bitget Wallet",
+    "logo": "/wallets/bitkeep.png",
+    "native": "bitkeep://",
+    "universal": "https://bkapp.vip",
+    "rdns": "com.bitget.web3",
+    "ios": "https://web3.bitget.com/en/wallet-download?type=0",
+    "android": "https://web3.bitget.com/en/wallet-download?type=0"
+  },
+  {
+    "id": "ecc4036f814562b41a5268adc86270fba1365471402006302e70169465b7ac18",
+    "name": "Zerion",
+    "logo": "/wallets/zerion.png",
+    "native": "zerion://",
+    "universal": "https://wallet.zerion.io/wc",
+    "rdns": "io.zerion.wallet",
+    "ios": "https://apps.apple.com/app/id1456732565",
+    "android": "https://play.google.com/store/apps/details?id=io.zerion.android&hl=en&gl=US"
+  },
+  {
+    "id": "a797aa35c0fadbfc1a53e7f675162ed5226968b44a19ee3d24385c64d1d3c393",
+    "name": "Phantom",
+    "logo": "/wallets/phantom.png",
+    "native": null,
+    "universal": null,
+    "rdns": "app.phantom",
+    "ios": "https://apps.apple.com/us/app/phantom-crypto-wallet/id1598432977",
+    "android": "https://play.google.com/store/apps/details?id=app.phantom&hl=en"
+  },
+  {
+    "id": "c03dfee351b6fcc421b4494ea33b9d4b92a984f87aa76d1663bb28705e95034a",
+    "name": "Uniswap Wallet",
+    "logo": "/wallets/uniswap-wallet.png",
+    "native": "uniswap://",
+    "universal": "https://uniswap.org/app",
+    "rdns": null,
+    "ios": "https://apps.apple.com/us/app/uniswap-wallet/id6443944476",
+    "android": "https://play.google.com/store/apps/details?id=com.uniswap.mobile"
+  },
+  {
+    "id": "0b415a746fb9ee99cce155c2ceca0c6f6061b1dbca2d722b3ba16381d0562150",
+    "name": "SafePal",
+    "logo": "/wallets/safepal.png",
+    "native": "safepalwallet://",
+    "universal": "https://link.safepal.io",
+    "rdns": null,
+    "ios": "https://apps.apple.com/app/safepal-wallet/id1548297139",
+    "android": "https://play.google.com/store/apps/details?id=io.safepal.wallet"
+  },
+  {
+    "id": "19177a98252e07ddfc9af2083ba8e07ef627cb6103467ffebb3f8f4205fd7927",
+    "name": "Ledger Wallet",
+    "logo": "/wallets/ledger-live.png",
+    "native": "ledgerlive://",
+    "universal": null,
+    "rdns": null,
+    "ios": "https://itunes.apple.com/app/id1361671700",
+    "android": "https://play.google.com/store/apps/details?id=com.ledger.live"
+  }
+]

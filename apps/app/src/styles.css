@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@import "@strike/ui/tokens.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@layer components {
+  .card {
+    background: var(--color-bg-raised);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+  }
+  .inset {
+    background: var(--color-bg-inset);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-control);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: var(--radius-control);
+    font-size: 14px;
+    font-weight: 500;
+    transition: background var(--duration-fast) var(--ease-strike), border-color var(--duration-fast) var(--ease-strike), opacity var(--duration-fast);
+    white-space: nowrap;
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: linear-gradient(180deg, #f6f7f9, #d9dce1);
+    color: #0b0c0e;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: #ffffff;
+  }
+  .btn-secondary {
+    background: var(--color-bg-inset);
+    border: 1px solid var(--color-line);
+    color: var(--color-text);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    border-color: var(--color-line-strong);
+  }
+  .btn-accent {
+    background: var(--color-accent);
+    color: #0b0c0e;
+  }
+  .btn-ghost {
+    color: var(--color-text-2);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    color: var(--color-text);
+  }
+  .btn-danger {
+    background: rgb(255 107 107 / 0.12);
+    border: 1px solid rgb(255 107 107 / 0.35);
+    color: var(--color-down);
+  }
+  .field {
+    height: 40px;
+    width: 100%;
+    padding: 0 12px;
+    background: var(--color-bg-inset);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-control);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-accent);
+  }
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .table th {
+    text-align: left;
+    font-weight: 500;
+    color: var(--color-text-3);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-bg-inset);
+  }
+  .table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--color-line);
+    vertical-align: middle;
+  }
+  .table tr:last-child td {
+    border-bottom: 0;
+  }
+  /* Outer cells line up with the card's 20px content padding. */
+  .table th:first-child,
+  .table td:first-child {
+    padding-left: 20px;
+  }
+  .table th:last-child,
+  .table td:last-child {
+    padding-right: 20px;
+  }
+  .skeleton {
+    background: linear-gradient(90deg, rgb(255 255 255 / 0.03), rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.03));
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite;
+    border-radius: 6px;
+  }
+  @keyframes shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+}
+
+input[type="range"] {
+  accent-color: var(--color-accent);
+}
+
+/* Native controls and scrollbars follow the dark theme. */
+:root {
+  color-scheme: dark;
+  accent-color: var(--color-accent);
+  scrollbar-color: rgb(255 255 255 / 0.14) transparent;
+}
+
+/* Market ticker under the navbar: two copies of the list slide left by one copy's width, so it loops seamlessly. */
+.ticker-track {
+  animation: ticker-slide linear infinite;
+}
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+@keyframes ticker-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .ticker-track {
+    animation: none;
+  }
+}
