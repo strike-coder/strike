@@ -1,0 +1,632 @@
+{
+  "version": "testnet-2026-12-08-hyperevm-r4",
+  "env": "testnet",
+  "engineMode": "sim",
+  "createdAt": "2026-12-08T05:14:47.226Z",
+  "label": "Testnet v1 · sim engine",
+  "chains": {
+    "hyperEvm": 998,
+    "elysium": 99801
+  },
+  "contracts": {
+    "strikeToken": {
+      "chainId": 99801,
+      "address": "0xb0467E74e00C553b7179dAAe079c6bd95076Baa8",
+      "version": "TestStrike-1",
+      "abiHash": "0xcb2c7e90685d9f2b7907f6a3aa818394fcb6907d30a6be667bab24b2b7d9a385",
+      "deployBlock": 33953813
+    },
+    "usdcElysium": {
+      "chainId": 99801,
+      "address": "0xaD4035B4300D73C3342d34e6F8D70EC90E07f7A4",
+      "version": "TestUSDC-1",
+      "abiHash": "0xc0ec2dfbf3b3e728ba5dc29f97fcc07c4a5fa65be4145d7866b19f3e4e1e801f",
+      "deployBlock": 33953813
+    },
+    "faucetElysium": {
+      "chainId": 99801,
+      "address": "0x589c418Fd2e20dF1b1126BC0523cB5F3806EDD2e",
+      "version": "Faucet-1",
+      "abiHash": "0xcae0e492198735aefdf0aaa527b3662c11746f2af4979cc5dd5b6a7101e2d2b5",
+      "deployBlock": 33953813
+    },
+    "staking": {
+      "chainId": 99801,
+      "address": "0x8bA8FbcD26D85B447fef92249f4a647EEcB38D03",
+      "version": "StakingRef-1",
+      "abiHash": "0xa7e3d42e9dcc1d7a67054486c1f060bcdcab565986cb87e7baefc72121e3665f",
+      "deployBlock": 33953813
+    },
+    "feeReservation": {
+      "chainId": 99801,
+      "address": "0x632649A38b0829400E9D23c3364f449f5D235ba9",
+      "version": "FeeReservationRef-1",
+      "abiHash": "0x6f53f1f6765636cfca962e1a3ab28f393fb9113da8ac616f9db1e7a6086c4d4d",
+      "deployBlock": 33953813
+    },
+    "burn": {
+      "chainId": 99801,
+      "address": "0x6EA9633dc571a264a8B7dB3286d190811c523Dd9",
+      "version": "BurnRef-1",
+      "abiHash": "0x3178b5ca06056ae9210b65959e8365fd64749086b75d8ccb4d9c8716bdf716f1",
+      "deployBlock": 33953813
+    },
+    "usdcHyperEvm": {
+      "chainId": 998,
+      "address": "0xad62aF6f2F5F78A4115E0Da16BfF08FBADa83fA1",
+      "version": "TestUSDC-1",
+      "abiHash": "0xc0ec2dfbf3b3e728ba5dc29f97fcc07c4a5fa65be4145d7866b19f3e4e1e801f",
+      "deployBlock": 71417166
+    },
+    "faucetHyperEvm": {
+      "chainId": 998,
+      "address": "0xBEc5aE4908cBC10EC8b1028bfE04612c30005945",
+      "version": "Faucet-1",
+      "abiHash": "0xcae0e492198735aefdf0aaa527b3662c11746f2af4979cc5dd5b6a7101e2d2b5",
+      "deployBlock": 71417166
+    },
+    "accountFactory": {
+      "chainId": 998,
+      "address": "0x80D033c4bfc63c3849C41F8aD4d4649229E797de",
+      "version": "SimAccountFactory-2",
+      "abiHash": "0x2cfdfbdd0d9d3da6916a509ac99d92b67fb5341f726286dda1072dac26f2106f",
+      "deployBlock": 71677553
+    },
+    "feeEscrow": {
+      "chainId": 998,
+      "address": "0x097180D01d3315743351604297BA596BfF76dbB8",
+      "version": "FeeEscrowRef-2",
+      "abiHash": "0x7c53a83b7fb909a3ca17affc97daaa26725493f9bebc70c9a9fb2159eab36cd2",
+      "deployBlock": 71677553
+    },
+    "simLiquidity": {
+      "chainId": 998,
+      "address": "0x41d99dE54Ec3C98F87C49AeE3Dc81F717c3f2b00",
+      "version": "SimLiquidity-2",
+      "abiHash": "0x519753bb474a438ba7bc5db6992c10ab1338466b674cba71a1770fe295ade155",
+      "deployBlock": 71677553
+    },
+    "usdcCircle": {
+      "chainId": 998,
+      "address": "0x2B3370eE501B4a559b57D449569354196457D8Ab",
+      "version": "CircleUSDC",
+      "abiHash": "0xc0ec2dfbf3b3e728ba5dc29f97fcc07c4a5fa65be4145d7866b19f3e4e1e801f",
+      "deployBlock": 71608753
+    },
+    "hlAccountFactory": {
+      "chainId": 998,
+      "address": "0x762b3C624d8110Cf1e228fD801F78DB9734A700e",
+      "version": "HyperAccountFactory-3",
+      "abiHash": "0x2dff9e14d6fd7183f503c28cd075a718ded1356d2cf8e15147908fa2513e1552",
+      "deployBlock": 71677591
+    },
+    "hlFeeEscrow": {
+      "chainId": 998,
+      "address": "0xa402871dA4bc778baC68f2Cc00bd481cEE5713D2",
+      "version": "FeeEscrowRef-hl-3",
+      "abiHash": "0x7c53a83b7fb909a3ca17affc97daaa26725493f9bebc70c9a9fb2159eab36cd2",
+      "deployBlock": 71677591
+    }
+  },
+  "tokens": {
+    "strike": {
+      "chainId": 99801,
+      "address": "0xb0467E74e00C553b7179dAAe079c6bd95076Baa8",
+      "symbol": "tSTRIKE",
+      "decimals": 18,
+      "testToken": true
+    },
+    "usdc": {
+      "hyperEvm": "0xad62aF6f2F5F78A4115E0Da16BfF08FBADa83fA1",
+      "elysium": "0xaD4035B4300D73C3342d34e6F8D70EC90E07f7A4",
+      "decimals": 6,
+      "mock": true
+    }
+  },
+  "params": {
+    "stakingCooldownSec": 3600,
+    "tierThresholds": [
+      10000,
+      50000,
+      250000
+    ],
+    "launchIncentive": {
+      "amount": 50000000,
+      "weeks": 26
+    },
+    "quoteTtlSeconds": 90
+  },
+  "markets": [
+    {
+      "symbol": "BTC",
+      "enabled": true,
+      "szDecimals": 5,
+      "tick": 1,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.1,
+        "max": 3
+      }
+    },
+    {
+      "symbol": "ETH",
+      "enabled": true,
+      "szDecimals": 4,
+      "tick": 0.1,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.1,
+        "max": 3.5
+      }
+    },
+    {
+      "symbol": "SOL",
+      "enabled": true,
+      "tick": 0.001,
+      "szDecimals": 2,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "HYPE",
+      "enabled": true,
+      "tick": 0.001,
+      "szDecimals": 2,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "XRP",
+      "enabled": true,
+      "tick": 0.00001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "BNB",
+      "enabled": true,
+      "tick": 0.01,
+      "szDecimals": 3,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "DOGE",
+      "enabled": true,
+      "tick": 0.000001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "ADA",
+      "enabled": true,
+      "tick": 0.00001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "TRX",
+      "enabled": true,
+      "tick": 0.00001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "AVAX",
+      "enabled": true,
+      "tick": 0.0001,
+      "szDecimals": 2,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "LINK",
+      "enabled": true,
+      "tick": 0.0001,
+      "szDecimals": 1,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "DOT",
+      "enabled": true,
+      "tick": 0.00001,
+      "szDecimals": 1,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "LTC",
+      "enabled": true,
+      "tick": 0.001,
+      "szDecimals": 2,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "BCH",
+      "enabled": true,
+      "tick": 0.01,
+      "szDecimals": 3,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "XLM",
+      "enabled": true,
+      "tick": 0.00001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "HBAR",
+      "enabled": true,
+      "tick": 0.000001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "SUI",
+      "enabled": true,
+      "tick": 0.00001,
+      "szDecimals": 1,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "APT",
+      "enabled": true,
+      "tick": 0.0001,
+      "szDecimals": 2,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "NEAR",
+      "enabled": true,
+      "tick": 0.0001,
+      "szDecimals": 1,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "ZEC",
+      "enabled": true,
+      "tick": 0.01,
+      "szDecimals": 2,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "XMR",
+      "enabled": true,
+      "tick": 0.01,
+      "szDecimals": 3,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "AAVE",
+      "enabled": true,
+      "tick": 0.001,
+      "szDecimals": 2,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "UNI",
+      "enabled": true,
+      "tick": 0.0001,
+      "szDecimals": 1,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "CRV",
+      "enabled": true,
+      "tick": 0.00001,
+      "szDecimals": 1,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "ENA",
+      "enabled": true,
+      "tick": 0.000001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "ONDO",
+      "enabled": true,
+      "tick": 0.00001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "ARB",
+      "enabled": true,
+      "tick": 0.00001,
+      "szDecimals": 1,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "TAO",
+      "enabled": true,
+      "tick": 0.01,
+      "szDecimals": 3,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "FET",
+      "enabled": true,
+      "tick": 0.000001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "RENDER",
+      "enabled": true,
+      "tick": 0.0001,
+      "szDecimals": 1,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "INJ",
+      "enabled": true,
+      "tick": 0.0001,
+      "szDecimals": 1,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "TIA",
+      "enabled": true,
+      "tick": 0.00001,
+      "szDecimals": 1,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "WLD",
+      "enabled": true,
+      "tick": 0.00001,
+      "szDecimals": 1,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "JUP",
+      "enabled": true,
+      "tick": 0.00001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "TRUMP",
+      "enabled": true,
+      "tick": 0.00001,
+      "szDecimals": 1,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "PUMP",
+      "enabled": true,
+      "tick": 0.000001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "WIF",
+      "enabled": true,
+      "tick": 0.00001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "PENGU",
+      "enabled": true,
+      "tick": 0.000001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "POL",
+      "enabled": true,
+      "tick": 0.000001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "ATOM",
+      "enabled": true,
+      "tick": 0.0001,
+      "szDecimals": 2,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    }
+  ],
+  "roles": {
+    "owner": "0x060B1D740A4Bf3f0B79e6AF10aeAFbAe11Ca9A73",
+    "operator": "0xb5EFe80b277004b1461E09C93b90B4f8BE846315",
+    "quoteSigner": "0x83621f64f74E10Fe260ae2FdcD56fcA3859978c6",
+    "faucetSigner": "0xA408B76BE187f9F5C0dc1CC0e61E3A78f79d0F7B"
+  },
+  "execution": {
+    "venue": "hyperliquid",
+    "network": "testnet",
+    "api": "https://api.hyperliquid-testnet.xyz",
+    "coreDepositWallet": "0x0B80659a4076E9E93C7DbE0f10675A16a3e5C206",
+    "usdcToken": "USDC:0xeb62eee3685fc4c43992febcd9e75443",
+    "fundingRecipient": "0x4C884F6Ca4E89EBDbB9B14c643bb76BfE05183F2",
+    "access": {
+      "public": false,
+      "allow": [
+        "0x060B1D740A4Bf3f0B79e6AF10aeAFbAe11Ca9A73",
+        "0x4C884F6Ca4E89EBDbB9B14c643bb76BfE05183F2",
+        "0x4cA9e02c107ec7dd720A294b74867C85844dE2cb"
+      ]
+    },
+    "markets": [
+      "ETH",
+      "SOL"
+    ],
+    "limits": {
+      "maxBudgetUsd": 25,
+      "maxOpenPositions": 3,
+      "maxTotalDepositUsd": 45,
+      "minDepositUsd": 12,
+      "minOrderUsd": 10,
+      "leverage": 20
+    },
+    "activationHype": 0,
+    "gasHype": 0.0003,
+    "slippageBps": {
+      "open": 80,
+      "close": 250
+    }
+  },
+  "notes": [
+    "Real-execution pilot: allow-listed wallets can open positions hedged with real orders on Hyperliquid testnet, funded with Circle test USDC.",
+    "Unaudited reference contracts, testnet only. Every rate is a whitepaper test value pending calibration.",
+    "Engine mode sim: hedge fills, funding and cross-chain messages are simulated; account opens and settlements are real testnet transactions.",
+    "The staking cooldown is 1 hour on testnet (DEC-15); mainnet manifests use 7 days."
+  ],
+  "signature": {
+    "signer": "0x060B1D740A4Bf3f0B79e6AF10aeAFbAe11Ca9A73",
+    "sig": "0xe49d7ca97abf385a0bdeed0b063bdbce4eb385e4916c555de0399712fd047f3317886134c1c291195c5ab80bffda7c31ea4a955861f4d7a6f4b8fd69bc70f6a41b",
+    "digest": "0x63e3ce7d007c725b0c1679160178f51a6f5bdc3bd834e4b5b0398739930ea850"
+  }
+}

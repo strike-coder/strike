@@ -1,0 +1,568 @@
+{
+  "version": "mainnet-2026-12-08-r14",
+  "env": "mainnet",
+  "engineMode": "mainnet",
+  "createdAt": "2026-12-08T05:22:14.788Z",
+  "label": "Mainnet",
+  "chains": {
+    "hyperEvm": 999,
+    "elysium": 99901
+  },
+  "contracts": {
+    "usdcCircle": {
+      "chainId": 999,
+      "address": "0xb88339CB7199b77E23DB6E890353E22632Ba630f",
+      "version": "CircleUSDC",
+      "abiHash": "0xc0ec2dfbf3b3e728ba5dc29f97fcc07c4a5fa65be4145d7866b19f3e4e1e801f",
+      "deployBlock": 53256660
+    },
+    "hlAccountFactory": {
+      "chainId": 999,
+      "address": "0xe9769943586C60B126bA62E678B133620a9A20c9",
+      "version": "HyperAccountFactory-3",
+      "abiHash": "0x2dff9e14d6fd7183f503c28cd075a718ded1356d2cf8e15147908fa2513e1552",
+      "deployBlock": 53323854
+    },
+    "hlFeeEscrow": {
+      "chainId": 999,
+      "address": "0xecdfF73545E8A81087685e5C6700292b61c6D03b",
+      "version": "FeeEscrowRef-hl-3",
+      "abiHash": "0x7c53a83b7fb909a3ca17affc97daaa26725493f9bebc70c9a9fb2159eab36cd2",
+      "deployBlock": 53323854
+    }
+  },
+  "tokens": {
+    "strike": {
+      "chainId": 99901,
+      "address": null,
+      "symbol": "STRIKE",
+      "decimals": 18,
+      "testToken": false
+    },
+    "usdc": {
+      "hyperEvm": "0xb88339CB7199b77E23DB6E890353E22632Ba630f",
+      "elysium": null,
+      "decimals": 6,
+      "mock": false
+    }
+  },
+  "params": {
+    "stakingCooldownSec": 604800,
+    "quoteTtlSeconds": 90
+  },
+  "markets": [
+    {
+      "symbol": "BTC",
+      "enabled": true,
+      "szDecimals": 5,
+      "tick": 1,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.1,
+        "max": 3
+      }
+    },
+    {
+      "symbol": "ETH",
+      "enabled": true,
+      "szDecimals": 4,
+      "tick": 0.1,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.1,
+        "max": 3.5
+      }
+    },
+    {
+      "symbol": "SOL",
+      "enabled": true,
+      "tick": 0.001,
+      "szDecimals": 2,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "HYPE",
+      "enabled": true,
+      "tick": 0.001,
+      "szDecimals": 2,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "XRP",
+      "enabled": true,
+      "tick": 0.00001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "BNB",
+      "enabled": true,
+      "tick": 0.01,
+      "szDecimals": 3,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "DOGE",
+      "enabled": true,
+      "tick": 0.000001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "ADA",
+      "enabled": true,
+      "tick": 0.00001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "TRX",
+      "enabled": true,
+      "tick": 0.00001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "AVAX",
+      "enabled": true,
+      "tick": 0.0001,
+      "szDecimals": 2,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "LINK",
+      "enabled": true,
+      "tick": 0.0001,
+      "szDecimals": 1,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "DOT",
+      "enabled": true,
+      "tick": 0.00001,
+      "szDecimals": 1,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "LTC",
+      "enabled": true,
+      "tick": 0.001,
+      "szDecimals": 2,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "BCH",
+      "enabled": true,
+      "tick": 0.01,
+      "szDecimals": 3,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "XLM",
+      "enabled": false,
+      "tick": 0.00001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "HBAR",
+      "enabled": false,
+      "tick": 0.000001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "SUI",
+      "enabled": true,
+      "tick": 0.00001,
+      "szDecimals": 1,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "APT",
+      "enabled": true,
+      "tick": 0.0001,
+      "szDecimals": 2,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "NEAR",
+      "enabled": true,
+      "tick": 0.0001,
+      "szDecimals": 1,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "ZEC",
+      "enabled": true,
+      "tick": 0.01,
+      "szDecimals": 2,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "XMR",
+      "enabled": false,
+      "tick": 0.01,
+      "szDecimals": 3,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "AAVE",
+      "enabled": true,
+      "tick": 0.001,
+      "szDecimals": 2,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "UNI",
+      "enabled": true,
+      "tick": 0.0001,
+      "szDecimals": 1,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "CRV",
+      "enabled": true,
+      "tick": 0.00001,
+      "szDecimals": 1,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "ENA",
+      "enabled": true,
+      "tick": 0.000001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "ONDO",
+      "enabled": true,
+      "tick": 0.00001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "ARB",
+      "enabled": true,
+      "tick": 0.00001,
+      "szDecimals": 1,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "TAO",
+      "enabled": false,
+      "tick": 0.01,
+      "szDecimals": 3,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "FET",
+      "enabled": false,
+      "tick": 0.000001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "RENDER",
+      "enabled": false,
+      "tick": 0.0001,
+      "szDecimals": 1,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "INJ",
+      "enabled": false,
+      "tick": 0.0001,
+      "szDecimals": 1,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "TIA",
+      "enabled": false,
+      "tick": 0.00001,
+      "szDecimals": 1,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "WLD",
+      "enabled": true,
+      "tick": 0.00001,
+      "szDecimals": 1,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "JUP",
+      "enabled": true,
+      "tick": 0.00001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "TRUMP",
+      "enabled": true,
+      "tick": 0.00001,
+      "szDecimals": 1,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "PUMP",
+      "enabled": true,
+      "tick": 0.000001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 1000,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "WIF",
+      "enabled": false,
+      "tick": 0.00001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "PENGU",
+      "enabled": false,
+      "tick": 0.000001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "POL",
+      "enabled": false,
+      "tick": 0.000001,
+      "szDecimals": 0,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    },
+    {
+      "symbol": "ATOM",
+      "enabled": false,
+      "tick": 0.0001,
+      "szDecimals": 2,
+      "maxBudgetUsd": 500,
+      "volBounds": {
+        "min": 0.15,
+        "max": 6
+      }
+    }
+  ],
+  "roles": {
+    "owner": "0x4cA9e02c107ec7dd720A294b74867C85844dE2cb",
+    "operator": "0x1e922bd3611ae1B5fD4843eEebf254c36C30E4ae",
+    "quoteSigner": "0xD62fE703Ce505CC6B95172FB60D35e5ac52C144e",
+    "faucetSigner": "0x0000000000000000000000000000000000000000"
+  },
+  "execution": {
+    "venue": "hyperliquid",
+    "network": "mainnet",
+    "api": "https://api.hyperliquid.xyz",
+    "coreDepositWallet": "0x6B9E773128f453f5c2C60935Ee2DE2CBc5390A24",
+    "usdcToken": "USDC:0x6d1e7cde53ba9467b783cb7c530ce054",
+    "fundingRecipient": null,
+    "access": {
+      "public": true,
+      "allow": []
+    },
+    "markets": [
+      "BTC",
+      "ETH",
+      "SOL",
+      "HYPE",
+      "XRP",
+      "BNB",
+      "DOGE",
+      "ADA",
+      "TRX",
+      "AVAX",
+      "LINK",
+      "DOT",
+      "LTC",
+      "BCH",
+      "SUI",
+      "APT",
+      "NEAR",
+      "ZEC",
+      "AAVE",
+      "UNI",
+      "CRV",
+      "ENA",
+      "ONDO",
+      "ARB",
+      "WLD",
+      "JUP",
+      "TRUMP",
+      "PUMP"
+    ],
+    "limits": {
+      "maxBudgetUsd": 1000,
+      "maxOpenPositions": 100,
+      "maxTotalDepositUsd": 25000,
+      "minDepositUsd": 5,
+      "minOrderUsd": 10,
+      "leverage": 20
+    },
+    "activationHype": 0,
+    "activationUsd": 1,
+    "gasHype": 0.0003,
+    "slippageBps": {
+      "open": 80,
+      "close": 250
+    }
+  },
+  "notes": [
+    "Live: positions are hedged with real orders on Hyperliquid and funded with Circle USDC on HyperEVM. Launch caps: budget up to $1000 per position, 100 positions and $25,000 of deposits open at once.",
+    "Contracts are owned by a 2-of-3 Safe (0x503E17C9F18C267003E73D25b2284A3cD7a4552e).",
+    "STRIKE token features stay off until the token launches and is revealed."
+  ],
+  "signature": {
+    "signer": "0x4cA9e02c107ec7dd720A294b74867C85844dE2cb",
+    "sig": "0xff4b997e445ad259c2851867bfbb1e592ee7a4090dfe21d1e77a99ce482e4cdf37b1961f66c166958a9c4f99d34df2b7e0386b80cf2854281c21132d817bf24f1b",
+    "digest": "0xf058e124d4a880990c7673fc18e2874473f98402a6cf530c18002fd3ad5e9cef"
+  }
+}

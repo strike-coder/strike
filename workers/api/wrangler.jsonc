@@ -1,0 +1,62 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "strike-app",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "../../apps/app/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  "env": {
+    "testnet": {
+      "workers_dev": true,
+      "vars": {
+        "STRIKE_ENV": "testnet",
+        "ENGINE_MODE": "sim",
+        "APP_ORIGIN": "https://strike-app-testnet.zeronym.workers.dev",
+        "SITE_ORIGIN": "https://trystrike.pro",
+        "ADMIN_ADDRESSES": "0x060B1D740A4Bf3f0B79e6AF10aeAFbAe11Ca9A73",
+        "HL_API": "https://api.hyperliquid.xyz",
+        "MANIFEST_SIGNER": "0x060B1D740A4Bf3f0B79e6AF10aeAFbAe11Ca9A73"
+      },
+      "d1_databases": [{ "binding": "DB", "database_name": "strike-testnet", "database_id": "<redacted>", "migrations_dir": "migrations" }],
+      "kv_namespaces": [{ "binding": "CONFIG", "id": "<redacted>" }],
+      "durable_objects": {
+        "bindings": [
+          { "name": "MARKET_FEED", "class_name": "MarketFeed" },
+          { "name": "SIM_ENGINE", "class_name": "SimEngine" },
+          { "name": "CHAIN_INDEXER", "class_name": "ChainIndexer" }
+        ]
+      },
+      "triggers": { "crons": ["* * * * *", "0 * * * *", "5 0 * * *"] }
+    },
+    "production": {
+      "workers_dev": true,
+      "routes": [{ "pattern": "app.trystrike.pro", "custom_domain": true }, { "pattern": "api.trystrike.pro", "custom_domain": true }],
+      "vars": {
+        "STRIKE_ENV": "mainnet",
+        "ENGINE_MODE": "mainnet",
+        "TOKEN_TRADE_URL": "https://uselaunchcraft.xyz/token/{address}",
+        "APP_ORIGIN": "https://app.trystrike.pro",
+        "SITE_ORIGIN": "https://trystrike.pro",
+        "ADMIN_ADDRESSES": "0x4cA9e02c107ec7dd720A294b74867C85844dE2cb",
+        "HL_API": "https://api.hyperliquid.xyz",
+        "MANIFEST_SIGNER": "0x4cA9e02c107ec7dd720A294b74867C85844dE2cb"
+      },
+      "d1_databases": [{ "binding": "DB", "database_name": "strike-mainnet", "database_id": "<redacted>", "migrations_dir": "migrations" }],
+      "kv_namespaces": [{ "binding": "CONFIG", "id": "<redacted>" }],
+      "durable_objects": {
+        "bindings": [
+          { "name": "MARKET_FEED", "class_name": "MarketFeed" },
+          { "name": "SIM_ENGINE", "class_name": "SimEngine" },
+          { "name": "CHAIN_INDEXER", "class_name": "ChainIndexer" }
+        ]
+      },
+      "triggers": { "crons": ["* * * * *", "0 * * * *"] }
+    }
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["MarketFeed", "SimEngine", "ChainIndexer"] }]
+}

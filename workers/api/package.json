@@ -1,0 +1,25 @@
+{
+  "name": "@strike/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --env testnet",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "deploy:testnet": "wrangler deploy --env testnet",
+    "deploy:production": "wrangler deploy --env production"
+  },
+  "dependencies": {
+    "@nktkas/hyperliquid": "0.33.3",
+    "@strike/chains": "workspace:*",
+    "@strike/core": "workspace:*",
+    "hono": "4.13.23",
+    "viem": "2.58.10",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261202.1",
+    "typescript": "5.9.3",
+    "wrangler": "4.171.0"
+  }
+}

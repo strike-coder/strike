@@ -1,0 +1,442 @@
+[
+  {
+    "symbol": "BTC",
+    "enabled": true,
+    "szDecimals": 5,
+    "tick": 1,
+    "maxBudgetUsd": 1000,
+    "volBounds": {
+      "min": 0.1,
+      "max": 3
+    }
+  },
+  {
+    "symbol": "ETH",
+    "enabled": true,
+    "szDecimals": 4,
+    "tick": 0.1,
+    "maxBudgetUsd": 1000,
+    "volBounds": {
+      "min": 0.1,
+      "max": 3.5
+    }
+  },
+  {
+    "symbol": "SOL",
+    "enabled": true,
+    "tick": 0.001,
+    "szDecimals": 2,
+    "maxBudgetUsd": 1000,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "HYPE",
+    "enabled": true,
+    "tick": 0.001,
+    "szDecimals": 2,
+    "maxBudgetUsd": 1000,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "XRP",
+    "enabled": true,
+    "tick": 0.00001,
+    "szDecimals": 0,
+    "maxBudgetUsd": 1000,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "BNB",
+    "enabled": true,
+    "tick": 0.01,
+    "szDecimals": 3,
+    "maxBudgetUsd": 1000,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "DOGE",
+    "enabled": true,
+    "tick": 0.000001,
+    "szDecimals": 0,
+    "maxBudgetUsd": 1000,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "ADA",
+    "enabled": true,
+    "tick": 0.00001,
+    "szDecimals": 0,
+    "maxBudgetUsd": 1000,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "TRX",
+    "enabled": true,
+    "tick": 0.00001,
+    "szDecimals": 0,
+    "maxBudgetUsd": 500,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "AVAX",
+    "enabled": true,
+    "tick": 0.0001,
+    "szDecimals": 2,
+    "maxBudgetUsd": 500,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "LINK",
+    "enabled": true,
+    "tick": 0.0001,
+    "szDecimals": 1,
+    "maxBudgetUsd": 1000,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "DOT",
+    "enabled": true,
+    "tick": 0.00001,
+    "szDecimals": 1,
+    "maxBudgetUsd": 500,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "LTC",
+    "enabled": true,
+    "tick": 0.001,
+    "szDecimals": 2,
+    "maxBudgetUsd": 500,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "BCH",
+    "enabled": true,
+    "tick": 0.01,
+    "szDecimals": 3,
+    "maxBudgetUsd": 500,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "XLM",
+    "enabled": true,
+    "tick": 0.00001,
+    "szDecimals": 0,
+    "maxBudgetUsd": 500,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "HBAR",
+    "enabled": true,
+    "tick": 0.000001,
+    "szDecimals": 0,
+    "maxBudgetUsd": 500,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "SUI",
+    "enabled": true,
+    "tick": 0.00001,
+    "szDecimals": 1,
+    "maxBudgetUsd": 1000,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "APT",
+    "enabled": true,
+    "tick": 0.0001,
+    "szDecimals": 2,
+    "maxBudgetUsd": 500,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "NEAR",
+    "enabled": true,
+    "tick": 0.0001,
+    "szDecimals": 1,
+    "maxBudgetUsd": 1000,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "ZEC",
+    "enabled": true,
+    "tick": 0.01,
+    "szDecimals": 2,
+    "maxBudgetUsd": 1000,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "XMR",
+    "enabled": true,
+    "tick": 0.01,
+    "szDecimals": 3,
+    "maxBudgetUsd": 1000,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "AAVE",
+    "enabled": true,
+    "tick": 0.001,
+    "szDecimals": 2,
+    "maxBudgetUsd": 1000,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "UNI",
+    "enabled": true,
+    "tick": 0.0001,
+    "szDecimals": 1,
+    "maxBudgetUsd": 1000,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "CRV",
+    "enabled": true,
+    "tick": 0.00001,
+    "szDecimals": 1,
+    "maxBudgetUsd": 500,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "ENA",
+    "enabled": true,
+    "tick": 0.000001,
+    "szDecimals": 0,
+    "maxBudgetUsd": 1000,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "ONDO",
+    "enabled": true,
+    "tick": 0.00001,
+    "szDecimals": 0,
+    "maxBudgetUsd": 500,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "ARB",
+    "enabled": true,
+    "tick": 0.00001,
+    "szDecimals": 1,
+    "maxBudgetUsd": 500,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "TAO",
+    "enabled": true,
+    "tick": 0.01,
+    "szDecimals": 3,
+    "maxBudgetUsd": 1000,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "FET",
+    "enabled": true,
+    "tick": 0.000001,
+    "szDecimals": 0,
+    "maxBudgetUsd": 500,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "RENDER",
+    "enabled": true,
+    "tick": 0.0001,
+    "szDecimals": 1,
+    "maxBudgetUsd": 500,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "INJ",
+    "enabled": true,
+    "tick": 0.0001,
+    "szDecimals": 1,
+    "maxBudgetUsd": 500,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "TIA",
+    "enabled": true,
+    "tick": 0.00001,
+    "szDecimals": 1,
+    "maxBudgetUsd": 500,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "WLD",
+    "enabled": true,
+    "tick": 0.00001,
+    "szDecimals": 1,
+    "maxBudgetUsd": 1000,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "JUP",
+    "enabled": true,
+    "tick": 0.00001,
+    "szDecimals": 0,
+    "maxBudgetUsd": 500,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "TRUMP",
+    "enabled": true,
+    "tick": 0.00001,
+    "szDecimals": 1,
+    "maxBudgetUsd": 500,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "PUMP",
+    "enabled": true,
+    "tick": 0.000001,
+    "szDecimals": 0,
+    "maxBudgetUsd": 1000,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "WIF",
+    "enabled": true,
+    "tick": 0.00001,
+    "szDecimals": 0,
+    "maxBudgetUsd": 500,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "PENGU",
+    "enabled": true,
+    "tick": 0.000001,
+    "szDecimals": 0,
+    "maxBudgetUsd": 500,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "POL",
+    "enabled": true,
+    "tick": 0.000001,
+    "szDecimals": 0,
+    "maxBudgetUsd": 500,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  },
+  {
+    "symbol": "ATOM",
+    "enabled": true,
+    "tick": 0.0001,
+    "szDecimals": 2,
+    "maxBudgetUsd": 500,
+    "volBounds": {
+      "min": 0.15,
+      "max": 6
+    }
+  }
+]
