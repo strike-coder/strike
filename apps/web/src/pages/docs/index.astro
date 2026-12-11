@@ -1,0 +1,86 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import Search from "../../components/Search.astro";
+import { docGroups } from "../../lib/docs";
+import { PARAMS, callQuote, usd } from "../../lib/example";
+import { SITE } from "../../lib/site";
+
+const groups = await docGroups();
+const start = [
+  { href: "/docs/quickstart", t: "Quickstart", d: "Open, watch and close a position in about ten minutes." },
+  { href: "/docs/contracts", t: "Network and contracts", d: "Chains, RPCs and every contract address." },
+  { href: "/docs/how-it-works", t: "How STRIKE works", d: "The account, the hedge, the floor and settlement." },
+  { href: "/docs/fees", t: "Fees", d: "Every charge, what it pays for and what comes back." },
+];
+const facts = [
+  { label: "Markets", value: "28 perps", note: "BTC, ETH, SOL and every Hyperliquid perp with 10× leverage or more" },
+  { label: "Terms", value: PARAMS.termsDays.map((d) => `${d}d`).join(" · "), note: "Calls and puts" },
+  { label: "Budget", value: `$${PARAMS.minBudgetUsd} – $${PARAMS.maxBudgetUsd.toLocaleString("en-US")}`, note: "USDC loss budget per position" },
+  { label: "Strikes", value: `${PARAMS.strikeRangePct[0]}% – ${PARAMS.strikeRangePct[1]}%`, note: `of spot, ${PARAMS.strikeStepPct}% steps` },
+  { label: "Size cap", value: `F ≤ ${PARAMS.maxNotionalMultiple} × B`, note: "Face notional against the budget" },
+  { label: "Floor", value: PARAMS.floorBandsPct.map((b) => `${b}%`).join(" · "), note: "Resize, resize, close" },
+  { label: "Engine fee", value: `${PARAMS.engineFeeBpsPerDay} bps / day`, note: `of F, prepaid; ${usd(callQuote.engineFeeUsd)} on the worked example` },
+  { label: "Quote validity", value: `${PARAMS.quoteTtlSeconds} s`, note: "Signed deadline" },
+  { label: "Networks", value: "HyperEVM · Elysium", note: "Plus HyperCore for execution" },
+];
+---
+
+<Docs title="Docs" description="How STRIKE prices, hedges and settles synthetic options, and how to use it.">
+  <div slot="header">
+    <div class="eyebrow mt-2">Documentation</div>
+    <h1 class="t-h1 two-tone mt-4"><span class="block">Everything STRIKE does,</span><span class="block">in plain words.</span></h1>
+    <p class="t-lead mt-5 max-w-xl !text-[18px] !leading-8">Written from the STRIKE Protocol Whitepaper v0.2. Rates are test values pending calibration; the app reads every live value from the deployment manifest.</p>
+    <div class="mt-8"><Search variant="field" /></div>
+  </div>
+
+  <div class="not-prose">
+    <div class="grid gap-4 sm:grid-cols-2">
+      {
+        start.map((s) => (
+          <a href={s.href} class="card group block p-5 transition-colors hover:border-line-strong">
+            <div class="flex items-center justify-between">
+              <span class="text-[16px] text-text">{s.t}</span>
+              <span class="text-text-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+            </div>
+            <p class="mt-2 text-[14px] leading-6 text-text-2">{s.d}</p>
+          </a>
+        ))
+      }
+    </div>
+
+    <h2 class="mt-14 text-[22px] font-medium tracking-tight text-text">Key facts</h2>
+    <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        facts.map((f) => (
+          <div class="card p-4">
+            <div class="eyebrow !text-[10px]">{f.label}</div>
+            <div class="mt-2 font-mono text-[15px] text-text">{f.value}</div>
+            <div class="mt-1 text-[12px] text-text-3">{f.note}</div>
+          </div>
+        ))
+      }
+    </div>
+
+    <h2 class="mt-14 text-[22px] font-medium tracking-tight text-text">All pages</h2>
+    <div class="mt-5 grid gap-8 sm:grid-cols-2">
+      {
+        groups.map((g) => (
+          <div>
+            <div class="eyebrow mb-3">{g.group}</div>
+            <ul class="flex flex-col gap-3">
+              {g.docs.map((d) => (
+                <li>
+                  <a href={`/docs/${d.id}`} class="text-[15px] text-text underline-offset-4 hover:underline">
+                    {d.data.title}
+                  </a>
+                  <p class="text-[13px] leading-5 text-text-3">{d.data.description}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+    <p class="mt-14 text-[13px] text-text-3">Looking for the app? <a class="link" href={SITE.appUrl}>Launch the app</a>.</p>
+  </div>
+</Docs>

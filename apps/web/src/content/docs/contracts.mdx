@@ -1,0 +1,31 @@
+---
+title: Network and contracts
+description: Chains, RPCs, explorers and every contract address, straight from the signed deployment manifest.
+group: Developers
+order: 1
+---
+
+import NetworkTable from "../../components/docs/NetworkTable.astro";
+import ContractsTable from "../../components/docs/ContractsTable.astro";
+import TokenCard from "../../components/docs/TokenCard.astro";
+import Callout from "../../components/docs/Callout.astro";
+
+The app reaches contracts only through the active [deployment manifest](/docs/manifest). The table below is generated from the same signed manifest when this site is built; the API serves the active one at `/api/v1/manifest`.
+
+## Contracts
+
+<Callout tone="info" title="Owned by a multisig">
+Every protocol contract is owned by a 2-of-3 Safe, `0x503E17C9F18C267003E73D25b2284A3cD7a4552e`, at the same address on HyperEVM and Elysium. The engine operator can only run positions; it cannot change settings or move funds anywhere but back to a position's owner.
+</Callout>
+
+<ContractsTable />
+
+The staking contract on Elysium is added when STRIKE launches and the manifest binds it to the verified token.
+
+## Networks
+
+<NetworkTable env="mainnet" />
+
+## Token
+
+<TokenCard />

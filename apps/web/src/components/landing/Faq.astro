@@ -1,0 +1,99 @@
+---
+import { SITE } from "../../lib/site";
+import Heading from "./Heading.astro";
+const faq = [
+  {
+    q: "Do I need STRIKE to trade?",
+    a: "No. Every charge is in USDC. STRIKE is optional: staking it earns a share of engine fees in USDC and a discount on the engine fee.",
+  },
+  {
+    q: "Can I lose more than my budget?",
+    a: "Yes, in some cases. The engine trims size at 70% and 90% of the budget lost and closes at 97%, but price gaps, thin order books or delayed closes can push the final loss past the budget. You receive the account's actual equity after the hedge closes, so the budget is a target, not a guarantee.",
+  },
+  {
+    q: "What does the engine fee pay for?",
+    a: "Running the hedge: 2 bps of the position's face notional per day, prepaid into escrow and accrued hourly, with the unused part refunded when the position closes. Engine fees fund STRIKE buy-and-burn (80%) and USDC rewards for stakers (20%).",
+  },
+  {
+    q: "Which wallets work?",
+    a: "Browser wallets such as MetaMask and Rabby, found automatically through EIP-6963, and mobile wallets through WalletConnect. STRIKE never asks for your recovery phrase.",
+  },
+  {
+    q: "Which networks does it use?",
+    a: "HyperEVM for your position account and the fee escrow; HyperCore (Hyperliquid) for perp execution; Elysium for the STRIKE token, staking and burns. All on mainnet: HyperEVM 999 and Elysium 99901.",
+  },
+  {
+    q: "Is this real money?",
+    a: "Yes. You fund each position with Circle USDC on HyperEVM, and its account trades real perps on Hyperliquid. You can lose the budget you set, plus fees and Hyperliquid's one-time $1 account setup, and a sudden price gap can take the loss past the budget. Launch caps limit budgets to $1,000 per position.",
+  },
+  {
+    q: "Where is the token address?",
+    a: "STRIKE has not launched yet. The address appears in the CA badge and on the token page only after a verified launch. Until then, any token that claims to be STRIKE is not ours.",
+  },
+];
+---
+
+<section class="section hairline" id="faq">
+  <div class="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+    <div class="lg:sticky lg:top-28 lg:self-start">
+      <div class="eyebrow" data-reveal="fade">FAQ</div>
+      <Heading class="mt-4" lines={["Questions,", "answered."]} />
+      <p class="mt-6 text-[15px] leading-7 text-text-2" data-reveal>More in the <a class="link" href="/docs/faq">docs FAQ</a> and the <a class="link" href="/docs/quickstart">quickstart</a>.</p>
+      <a href={SITE.appUrl} class="btn btn-secondary mt-8" data-reveal>Launch app</a>
+    </div>
+    <div class="border-t border-line" data-faq data-stagger="60">
+      {
+        faq.map((f) => (
+          <details class="faq group border-b border-line">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-[17px] text-text-2 transition-colors hover:text-text group-open:text-text [&::-webkit-details-marker]:hidden">
+              {f.q}
+              <span class="faq-icon flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line text-text-2 transition-[transform,background,color,border-color] duration-300 group-open:rotate-45 group-open:border-white group-open:bg-white group-open:text-[#0b0c0e]" aria-hidden="true">
+                +
+              </span>
+            </summary>
+            <div data-a class="overflow-hidden">
+              <p class="max-w-2xl pb-6 text-[15px] leading-7 text-text-2">{f.a}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq.closing .faq-icon {
+    transform: none;
+    background: transparent;
+    color: var(--color-text-2);
+    border-color: var(--color-line);
+  }
+</style>
+
+<script>
+  import { reduced } from "../../scripts/motion";
+  const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
+  document.querySelectorAll<HTMLDetailsElement>("[data-faq] details").forEach((d) => {
+    const summary = d.querySelector("summary");
+    const body = d.querySelector<HTMLElement>("[data-a]");
+    if (!summary || !body) return;
+    let anim: Animation | null = null;
+    summary.addEventListener("click", (e) => {
+      if (reduced()) return;
+      e.preventDefault();
+      anim?.cancel();
+      if (d.open) {
+        d.classList.add("closing");
+        anim = body.animate([{ height: `${body.offsetHeight}px`, opacity: 1 }, { height: "0px", opacity: 0 }], { duration: 320, easing: EASE });
+        anim.onfinish = () => {
+          d.open = false;
+          d.classList.remove("closing");
+        };
+      } else {
+        d.open = true;
+        const h = body.offsetHeight;
+        anim = body.animate([{ height: "0px", opacity: 0 }, { height: `${h}px`, opacity: 1 }], { duration: 420, easing: EASE });
+      }
+    });
+  });
+</script>

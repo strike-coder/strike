@@ -1,0 +1,52 @@
+---
+title: Quickstart
+description: Open, watch and close a position on mainnet in about ten minutes.
+group: Get started
+order: 1
+---
+
+import Steps from "../../components/docs/Steps.astro";
+import Callout from "../../components/docs/Callout.astro";
+
+This walk-through opens a 7-day BTC call with a $20 loss budget, watches it run, closes it early and withdraws the USDC.
+
+<Callout tone="warn" title="Real money">
+Positions use real USDC and trade real perps on Hyperliquid. The most you can lose is the budget you set, plus fees and Hyperliquid's one-time $1 account setup, except in a price gap fast enough to jump the floor (see [Budget and floor](/docs/budget-and-floor)). Launch caps: budgets from $20 to $1,000 per position.
+</Callout>
+
+## Before you start
+
+- **A wallet.** Any browser wallet found through EIP-6963 (MetaMask, Rabby and others), or a mobile wallet through WalletConnect. STRIKE never asks for your recovery phrase.
+- **HYPE on HyperEVM (chain 999)** for gas. Each step costs a fraction of a cent.
+- **Circle USDC on HyperEVM.** Move it from your Hyperliquid account to HyperEVM, or bridge it in with Circle's CCTP. A $20 budget needs about $40: the budget, refundable margin and cushion, the fees and the account setup.
+
+## Open a position
+
+<Steps>
+  <li><strong>Connect.</strong> Open the <a href="https://app.trystrike.pro">app</a> and choose Connect wallet. The app asks your wallet to switch to HyperEVM when a step needs it.</li>
+  <li><strong>Build the ticket.</strong> On Trade, pick BTC, Up · call, 7 days, a strike near spot and a $20 budget. The strike map and the payoff curve update as you change each input.</li>
+  <li><strong>Read the quote.</strong> Each cost sits on its own line: budget, refundable margin and cushion, opening fee, prepaid engine fee and Hyperliquid's one-time account setup. The quote is valid for 90 seconds; after that, refresh it.</li>
+  <li><strong>Create the account.</strong> The first step creates a position account that only your wallet can withdraw from. It is also the position's own account on Hyperliquid.</li>
+  <li><strong>Fund it.</strong> The next step moves the deposit and the engine-fee escrow into the account.</li>
+  <li><strong>Authorize.</strong> The last step authorizes the signed quote before its deadline. The first time, the app asks you to accept the risk disclosure.</li>
+</Steps>
+
+## Watch it run
+
+The position page shows **Opening** while the account's USDC reaches Hyperliquid and the first hedge order fills, usually within a minute or two, then **Active** with the hedge size, the budget used, the floor bands and the time of the last engine check. Every engine decision and every Hyperliquid fill is listed with its time and a link to Hyperliquid's explorer.
+
+## Close and withdraw
+
+<Steps>
+  <li><strong>Close early.</strong> Choose Close early. The position moves to <strong>Closing</strong>, the hedge is closed with reduce-only orders, the USDC returns to HyperEVM, and the account settles on chain.</li>
+  <li><strong>Withdraw.</strong> Once the position reads <strong>Settled</strong>, choose Withdraw. The USDC goes to your wallet, including the unused part of the engine fee.</li>
+  <li><strong>Keep the receipt.</strong> Download the receipt: every on-chain record, engine transaction and Hyperliquid fill for the position, as JSON.</li>
+</Steps>
+
+If the STRIKE engine ever goes silent, the app's [limited mode](https://app.trystrike.pro/rescue) lets you close the hedge and withdraw from your account yourself.
+
+## Next
+
+- [How STRIKE works](/docs/how-it-works): the account, the hedge and settlement.
+- [Budget and floor](/docs/budget-and-floor): what the budget does and why gaps can exceed it.
+- [Fees](/docs/fees): what each line of the quote pays for.

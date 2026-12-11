@@ -1,0 +1,46 @@
+---
+title: Budget and floor
+description: What the loss budget does, how the floor bands resize and close a position, and why gaps can exceed the budget.
+group: Concepts
+order: 3
+---
+
+import Callout from "../../components/docs/Callout.astro";
+import { settlement, usd } from "../../lib/example";
+
+The loss budget `B` is the USDC amount you are prepared to lose on a position. It sizes the position at the quote and drives the floor while it runs. It is a target the engine works to, not a limit it can enforce in every market.
+
+## Terms
+
+| Term | Meaning |
+| --- | --- |
+| E₀ | Account equity just before the opening fee and the first fill |
+| E (risk equity) | Opening collateral plus realized P&L, signed funding, trading fees and unrealized P&L at the oracle mark |
+| L (loss) | `max(0, E₀ + net external cash flows − E)` |
+| Risk budget used | L ÷ B |
+
+## The floor bands
+
+The engine checks L every 3 seconds against three bands:
+
+| Band | What happens |
+| --- | --- |
+| 70% of B | Size is cut once: `q = min(q, (B − L) ÷ fresh unit price)` |
+| 90% of B | Size is cut once more by the same rule |
+| 97% of B | The close reason "floor" is latched and the hedge closes reduce-only |
+
+Each band fires once. If a jump crosses both resize bands in one step, the engine uses the deepest band and marks both as consumed. A fresh unit price is the model value at the current spot, time and volatility.
+
+## Closing
+
+A close is latched with its reason (owner, expiry, floor, margin stress or liquidation) and executed reduce-only. While Closing, the position page shows the remaining size and every retry.
+
+## When gaps exceed the budget
+
+The floor closes at 97% to leave room for slippage, but a price gap, a thin order book or a delayed close can still push the final loss past the budget. You receive the account's actual equity.
+
+Settlement example (golden vector T09): E₀ is $220 and the budget is $100. Equity falls to $122 and the floor fires. The hedge closes at a final equity of {usd(settlement.withdrawable, 0)}, so the loss is {usd(settlement.loss, 0)} and the overrun past the budget is {usd(settlement.overrun, 0)}. You withdraw {usd(settlement.withdrawable, 0)}: the {usd(settlement.overrun, 0)} overrun is part of your loss.
+
+<Callout tone="risk" title="Gaps can exceed the budget">
+The budget is a target, not a guarantee: any loss past it is yours. Read the [risk disclosure](/legal/risk).
+</Callout>

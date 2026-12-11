@@ -1,0 +1,230 @@
+---
+import { callQuote, usd, PARAMS } from "../../lib/example";
+import { MARKET_COUNT } from "../../lib/site";
+import Heading from "./Heading.astro";
+const steps = [
+  {
+    n: "01",
+    title: "Quote",
+    body: `Choose one of ${MARKET_COUNT} markets (BTC, ETH, SOL, HYPE and more), up or down, a strike from ${PARAMS.strikeRangePct[0]}% to ${PARAMS.strikeRangePct[1]}% of spot, a 1-, 7- or 30-day term and a USDC loss budget from $${PARAMS.minBudgetUsd}. The quote prices the option with Black–Scholes on recent realized volatility, sizes it to your budget and lists every charge on its own line. It expires in ${PARAMS.quoteTtlSeconds} seconds instead of drifting.`,
+    net: "STRIKE API",
+  },
+  {
+    n: "02",
+    title: "Fund",
+    body: `Create a position account that only your wallet controls, move the trading deposit into it (${usd(callQuote.tradingDeposit)} in the worked example), escrow the prepaid engine fee, then authorize the signed quote before its deadline.`,
+    net: "HyperEVM · HyperCore",
+  },
+  {
+    n: "03",
+    title: "Hedge",
+    body: `The account holds q × delta of the perp. Every ${PARAMS.floorCheckSeconds} seconds it checks the floor; it rebalances when the hedge drifts more than ${PARAMS.rebalanceBandPct}% of q, trims size at ${PARAMS.floorBandsPct[0]}% and ${PARAMS.floorBandsPct[1]}% of the budget lost and closes at ${PARAMS.floorBandsPct[2]}%.`,
+    net: "HyperCore",
+  },
+  {
+    n: "04",
+    title: "Settle",
+    body: "At expiry, on your close or at the floor, the hedge closes reduce-only. You withdraw the account's actual equity in USDC and the unused engine fee comes back.",
+    net: "HyperEVM · Elysium",
+  },
+];
+const nodes = [
+  { id: "wallet", x: 14, y: 134, w: 122, h: 68, t: "Your wallet", s: "signs each step" },
+  { id: "api", x: 196, y: 16, w: 140, h: 60, t: "STRIKE API", s: "prices · signs quotes" },
+  { id: "acct", x: 196, y: 126, w: 140, h: 84, t: "Position account", s: "HyperEVM · yours alone" },
+  { id: "escrow", x: 196, y: 262, w: 140, h: 60, t: "Fee escrow", s: "HyperEVM" },
+  { id: "core", x: 392, y: 134, w: 116, h: 68, t: "HyperCore", s: "perp order book" },
+  { id: "ely", x: 392, y: 262, w: 116, h: 60, t: "Elysium", s: "burn · stakers" },
+];
+const edges = [
+  { id: "api-wallet", d: "M196 54 C 128 54, 75 78, 75 134" },
+  { id: "wallet-acct", d: "M136 168 L196 168" },
+  { id: "wallet-escrow", d: "M75 202 C 75 262, 128 292, 196 292" },
+  { id: "acct-core", d: "M336 168 L392 168" },
+  { id: "escrow-acct", d: "M266 262 L266 210" },
+  { id: "escrow-ely", d: "M336 292 L392 292" },
+];
+---
+
+<section id="how-it-works" class="section container-x scroll-mt-16">
+  <div class="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
+    <div>
+      <div class="eyebrow" data-reveal="fade">How it works</div>
+      <Heading class="mt-4" lines={["How a position runs", "from quote to withdrawal."]} />
+    </div>
+    <div class="max-w-md lg:justify-self-end" data-reveal>
+      <p class="t-lead !text-[17px] !leading-7">Four steps, three networks, one account per position. You sign every transaction yourself; the backend only prices, indexes and serves.</p>
+      <a href="/docs/how-it-works" class="link-arrow mt-4">Learn more <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
+  <div class="mt-16 grid gap-8 lg:grid-cols-[1.08fr_1fr] lg:gap-12" data-hiw>
+    <div class="sticky top-[76px] z-10 self-start bg-bg/90 pb-4 backdrop-blur-md lg:top-28 lg:bg-transparent lg:pb-0 lg:backdrop-blur-none">
+      <div class="frame overflow-hidden" data-stage data-reveal="scale">
+        <div class="window-bar">
+          <span class="window-dots"><i></i><i></i><i></i></span>
+          <span data-step-label>01 / 04 · Quote</span>
+          <span class="ml-auto hidden items-center gap-2 sm:flex"><span class="live-dot" aria-hidden="true"></span>replay</span>
+        </div>
+        <div class="flex gap-1.5 px-5 pt-4" aria-hidden="true">
+          {steps.map((_, i) => <span data-seg={i} class="relative h-1 flex-1 overflow-hidden rounded-full bg-white/10"><i class="absolute inset-0 origin-left bg-white" style="transform:scaleX(0)" /></span>)}
+        </div>
+        <svg viewBox="0 0 522 340" class="block w-full px-3 pb-3 pt-2" aria-hidden="true" data-map>
+          <defs>
+            <radialGradient id="hiw-glow">
+              <stop offset="0" stop-color="#ffffff" stop-opacity=".9"></stop>
+              <stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop>
+            </radialGradient>
+          </defs>
+          <pattern id="hiw-dots" width="20" height="26" patternUnits="userSpaceOnUse"><rect x="6" y="6" width="1" height="1" fill="rgba(255,255,255,.05)"></rect></pattern>
+          <rect width="522" height="340" fill="url(#hiw-dots)"></rect>
+          {edges.map((e) => <path data-edge={e.id} d={e.d} class="hiw-edge" fill="none" />)}
+          {
+            nodes.map((n) => (
+              <g data-node={n.id} class="hiw-node">
+                <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="11" />
+                <text x={n.x + 12} y={n.y + 22} class="hiw-t">
+                  {n.t}
+                </text>
+                <text x={n.x + 12} y={n.y + 38} class="hiw-s">
+                  {n.s}
+                </text>
+              </g>
+            ))
+          }
+          <!-- Live values inside nodes. -->
+          <text data-v="api" x="208" y="66" class="hiw-v">σ 80% · q {callQuote.units.toFixed(2)}</text>
+          <text data-v="acct" x="208" y="196" class="hiw-v">empty</text>
+          <text data-v="escrow" x="208" y="312" class="hiw-v">$0.00</text>
+          <text data-v="wallet" x="26" y="192" class="hiw-v"></text>
+          <text data-v="ely" x="404" y="312" class="hiw-v"></text>
+          <g data-core-bars>
+            {[0, 1, 2, 3, 4, 5, 6].map((i) => <rect x={404 + i * 13} y="186" width="8" height="2" rx="1.5" fill="#3ddc97" opacity=".85" />)}
+          </g>
+          <!-- Step 1: a signed quote travels to the wallet and counts down. -->
+          <g data-ticket opacity="0">
+            <rect x="-38" y="-17" width="76" height="34" rx="7" fill="#121418" stroke="rgba(255,255,255,.5)"></rect>
+            <text x="-29" y="-3" class="hiw-v" fill="#f2f3f5">quote</text>
+            <text data-ticket-ttl x="-29" y="10" class="hiw-v">90 s</text>
+            <circle cx="24" cy="0" r="8" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="2"></circle>
+            <circle data-ticket-ring cx="24" cy="0" r="8" fill="none" stroke="#f2f3f5" stroke-width="2" stroke-dasharray="50.3" stroke-dashoffset="0" transform="rotate(-90 24 0)"></circle>
+          </g>
+          <g data-sig opacity="0">
+            <path d="M124 106 c6 -10 10 6 16 -2 s8 -8 12 0 s6 6 10 -4" fill="none" stroke="#3ddc97" stroke-width="1.6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" data-sig-path></path>
+            <text x="124" y="124" class="hiw-v" fill="#3ddc97">signed ✓</text>
+          </g>
+          <!-- Step 3: the floor check pulses on the account. -->
+          <circle data-radar cx="266" cy="168" r="44" fill="none" stroke="#f2f3f5" stroke-width="1" opacity="0"></circle>
+          <g data-particles></g>
+        </svg>
+      </div>
+      <p class="mt-3 hidden text-[12px] text-text-3 lg:block">Illustration of the worked example: $100 budget, K 100, 7 days.</p>
+    </div>
+
+    <div class="relative">
+      <div class="absolute bottom-0 left-[11px] top-0 hidden w-px bg-white/10 lg:block" aria-hidden="true">
+        <div data-rail class="absolute inset-x-0 top-0 h-full origin-top bg-[linear-gradient(180deg,rgb(255_255_255/0.75),rgb(255_255_255/0.25))]" style="transform:scaleY(0)"></div>
+      </div>
+      <ol class="flex flex-col gap-4 lg:gap-0">
+        {
+          steps.map((s, i) => (
+            <li data-step={i} class="hiw-step relative lg:flex lg:min-h-[64vh] lg:items-center lg:pl-12">
+              <span class="hiw-dot absolute left-[5px] top-1/2 hidden h-[13px] w-[13px] -translate-y-1/2 rounded-full border border-white/25 bg-bg lg:block" aria-hidden="true" />
+              <div class="card spot w-full p-7">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[12px] text-accent">{s.n} / 04</span>
+                  <span class="chip">{s.net}</span>
+                </div>
+                <h3 class="t-h3 mt-6">{s.title}</h3>
+                <p class="mt-3 text-[15px] leading-7 text-text-2">{s.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  [data-map] :global(.hiw-edge) {
+    stroke: rgb(255 255 255 / 0.12);
+    stroke-width: 1.25;
+    stroke-dasharray: 2 5;
+    transition: stroke 500ms var(--ease-strike);
+  }
+  [data-map] :global(.hiw-edge.on) {
+    stroke: rgb(255 255 255 / 0.45);
+    stroke-dasharray: 6 6;
+    animation: edge-flow 0.9s linear infinite;
+  }
+  @keyframes edge-flow {
+    to {
+      stroke-dashoffset: -12;
+    }
+  }
+  [data-map] :global(.hiw-node) {
+    opacity: 0.38;
+    transition: opacity 600ms var(--ease-strike);
+  }
+  [data-map] :global(.hiw-node rect) {
+    fill: #0e1013;
+    stroke: rgb(255 255 255 / 0.14);
+    transition:
+      stroke 600ms var(--ease-strike),
+      fill 600ms var(--ease-strike);
+  }
+  [data-map] :global(.hiw-node.on) {
+    opacity: 1;
+  }
+  [data-map] :global(.hiw-node.on rect) {
+    stroke: rgb(255 255 255 / 0.55);
+    fill: #121418;
+  }
+  [data-map] :global(.hiw-t) {
+    fill: #f2f3f5;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: var(--font-sans);
+  }
+  [data-map] :global(.hiw-s) {
+    fill: #767c88;
+    font-size: 9.5px;
+    font-family: var(--font-mono);
+  }
+  [data-map] :global(.hiw-v) {
+    fill: #9ba1ab;
+    font-size: 10.5px;
+    font-family: var(--font-mono);
+  }
+  .hiw-step :global(.card) {
+    transition:
+      opacity 500ms var(--ease-strike),
+      border-color 500ms var(--ease-strike),
+      transform 500ms var(--ease-strike);
+  }
+  @media (min-width: 1024px) {
+    .hiw-step:not(.is-active) :global(.card) {
+      opacity: 0.42;
+    }
+    .hiw-step.is-active :global(.card) {
+      border-color: rgb(255 255 255 / 0.28);
+    }
+    .hiw-step.is-active .hiw-dot {
+      background: #ffffff;
+      border-color: #ffffff;
+      box-shadow: 0 0 0 5px rgb(255 255 255 / 0.1);
+    }
+  }
+  .hiw-dot {
+    transition:
+      background 400ms var(--ease-strike),
+      box-shadow 400ms var(--ease-strike);
+  }
+</style>
+
+<script>
+  import { mountHowItWorks } from "../../scripts/how";
+  const root = document.querySelector<HTMLElement>("[data-hiw]");
+  if (root) mountHowItWorks(root);
+</script>

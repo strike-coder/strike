@@ -1,0 +1,17 @@
+---
+import { MARK_ASPECT, MARK_PATH, MARK_VIEWBOX } from "@strike/ui/logo";
+
+interface Props {
+  /** Mark height in px. */
+  size?: number;
+  wordmark?: boolean;
+}
+const { size = 22, wordmark = true } = Astro.props;
+---
+
+<span class="inline-flex items-center gap-2.5">
+  <svg height={size} width={Math.round(size * MARK_ASPECT)} viewBox={MARK_VIEWBOX} aria-hidden="true">
+    <path fill="#ffffff" fill-rule="evenodd" d={MARK_PATH}></path>
+  </svg>
+  {wordmark && <span class="text-[15px] font-medium tracking-[0.04em] text-text">STRIKE</span>}
+</span>

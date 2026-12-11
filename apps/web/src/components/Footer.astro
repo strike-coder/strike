@@ -1,0 +1,41 @@
+---
+import Logo from "./Logo.astro";
+import { LEGAL, SITE } from "../lib/site";
+const product = [
+  { href: SITE.appUrl, label: "App" },
+  { href: "/docs", label: "Docs" },
+  { href: "/docs/token", label: "Token" },
+  { href: `${SITE.appUrl}/stats`, label: "Stats" },
+  { href: "/docs/contracts", label: "Contracts" },
+  { href: "/docs/quickstart", label: "Quickstart" },
+];
+---
+
+<footer class="hairline">
+  <div class="container-x grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
+    <div class="flex flex-col gap-4">
+      <Logo />
+      <p class="max-w-sm text-[14px] leading-6 text-text-3">
+        Synthetic calls and puts with a USDC loss budget, hedged on Hyperliquid. You can lose your whole budget. Nothing here is investment advice.
+      </p>
+    </div>
+    <div>
+      <div class="eyebrow mb-4">Product</div>
+      <ul class="flex flex-col gap-2.5 text-[14px]">
+        {product.map((l) => <li><a class="text-text-2 hover:text-text" href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <div class="eyebrow mb-4">Legal</div>
+      <ul class="flex flex-col gap-2.5 text-[14px]">
+        {LEGAL.map((l) => <li><a class="text-text-2 hover:text-text" href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="hairline">
+    <div class="container-x flex flex-wrap items-center justify-between gap-3 py-6 font-mono text-[12px] text-text-3">
+      <span>© {SITE.year} STRIKE</span>
+      <span>Mainnet · HyperEVM 999 · Elysium 99901</span>
+    </div>
+  </div>
+</footer>

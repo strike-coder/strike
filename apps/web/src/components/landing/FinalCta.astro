@@ -1,0 +1,28 @@
+---
+import Dither from "./Dither.astro";
+import { SITE } from "../../lib/site";
+import Heading from "./Heading.astro";
+---
+
+<section class="hairline relative flex min-h-[640px] items-center overflow-hidden py-28 lg:min-h-[760px] lg:py-36" id="try">
+  <Dither variant="chart" class="inset-0" />
+  <div class="container-x relative text-center">
+    <div class="mb-6 inline-flex items-center gap-2.5 font-mono text-[12px] uppercase tracking-[0.1em] text-text-2" data-reveal="fade" data-dither-dim>
+      <span class="live-dot"></span> Live on mainnet
+    </div>
+    <div data-dither-dim class="mx-auto max-w-4xl">
+      <Heading size="display" lines={["Pick a direction.", "Set the most you'll lose."]} />
+    </div>
+    <p class="t-lead mx-auto mt-6 max-w-xl" data-reveal style="--d:220ms" data-dither-dim>
+      Connect a wallet with USDC on HyperEVM and open your first call or put in a few minutes. The most you can lose is the budget you set.
+    </p>
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-3" data-reveal style="--d:320ms">
+      <a href={SITE.appUrl} class="btn btn-primary group !h-12 !px-6 !text-[16px]">
+        Launch app <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+      </a>
+      <a href="/docs/quickstart" class="btn btn-secondary group !h-12 !px-6 !text-[16px]">
+        Quickstart <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+      </a>
+    </div>
+  </div>
+</section>

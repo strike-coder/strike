@@ -1,0 +1,30 @@
+---
+/** Token card with its two states (TOK-02): pre-launch warning, or the verified address after the reveal. */
+---
+
+<div class="not-prose card overflow-hidden">
+  <div class="flex items-center justify-between border-b border-line px-5 py-3">
+    <span class="text-[15px] text-text">STRIKE</span>
+    <span class="chip">Elysium · ERC-20 · 18 decimals</span>
+  </div>
+  <div data-token-prelaunch class="px-5 py-5 text-[14px] leading-6 text-text-2">
+    <div class="mb-2 font-mono text-[11px] uppercase tracking-[0.08em] text-warn">Not launched</div>
+    STRIKE has not launched yet, so there is no address. Any token that claims to be STRIKE before the launch is not ours. The address appears here, in the CA badge and on the token page only after a verified launch.
+  </div>
+  <div data-token-revealed hidden class="px-5 py-3">
+    <div class="flex items-center gap-3 border-b border-line py-2.5 text-[14px]">
+      <span class="w-40 shrink-0 text-text-2">Address</span>
+      <span data-token-address class="min-w-0 flex-1 truncate font-mono text-[13px] text-text"></span>
+      <button type="button" data-token-copy class="rounded-md border border-line px-2 py-1 font-mono text-[11px] text-text-3 hover:text-text" aria-label="Copy the STRIKE contract address">Copy</button>
+    </div>
+    <div class="flex gap-4 py-3 text-[14px]">
+      <a data-token-explorer target="_blank" rel="noreferrer" class="link">Explorer ↗</a>
+      <a data-token-trade hidden target="_blank" rel="noreferrer" class="link">Trade STRIKE ↗</a>
+    </div>
+    <p class="pb-2 text-[12px] text-text-3">Trust only the address shown here and on STRIKE's official channels.</p>
+  </div>
+  <div class="grid grid-cols-2 border-t border-line font-mono text-[12px]">
+    <div class="border-r border-line px-5 py-3"><div class="text-text-3">Initial supply</div><div class="mt-1 text-text">1,000,000,000</div></div>
+    <div class="px-5 py-3"><div class="text-text-3">Network</div><div class="mt-1 text-text">Elysium · chain 99901</div></div>
+  </div>
+</div>

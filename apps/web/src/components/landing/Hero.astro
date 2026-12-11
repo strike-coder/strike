@@ -1,0 +1,114 @@
+---
+import { MARKET_COUNT, SITE } from "../../lib/site";
+import Heading from "./Heading.astro";
+import Dither from "./Dither.astro";
+---
+
+<section class="relative overflow-hidden">
+  <Dither variant="hero" class="inset-0 h-full w-full" />
+  <div class="container-x grid items-center gap-14 pb-24 pt-8 lg:grid-cols-[1.12fr_1fr] lg:gap-14 lg:pb-24 lg:pt-12">
+    <div>
+      <Heading as="h1" size="display" lines={["Pick a direction.", "Budget the risk."]} delay={60} />
+      <p class="t-lead mt-6 max-w-xl 2xl:max-w-2xl" data-reveal style="--d:360ms">
+        A synthetic call or put on BTC, ETH, SOL, HYPE and {MARKET_COUNT - 4} more markets, built from a Hyperliquid perp and sized to the USDC loss budget you set. A dedicated account holds the option's delta until expiry, your close, or the budget floor.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center gap-3" data-reveal style="--d:470ms">
+        <a href={SITE.appUrl} class="btn btn-primary">Launch app</a>
+        <a href="#how-it-works" class="btn btn-secondary">How it works</a>
+      </div>
+      <div class="mt-10 inline-flex max-w-xl flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-line bg-bg-raised px-4 py-3 font-mono text-[12px]" data-reveal style="--d:580ms">
+        <span class="text-text">$STRIKE</span>
+        <span data-token-prelaunch class="text-text-2">launching soon</span>
+        <span data-token-prelaunch class="w-full text-text-3">No address yet. Any token claiming to be STRIKE before launch is not ours.</span>
+        <span data-token-revealed hidden class="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <a data-token-explorer data-token-address target="_blank" rel="noreferrer" class="text-text-2 hover:text-text"></a>
+          <button data-token-copy type="button" class="text-accent hover:text-text" aria-label="Copy the STRIKE contract address">Copy CA</button>
+          <a data-token-trade hidden target="_blank" rel="noreferrer" class="text-text-2 hover:text-text">Buy STRIKE ↗</a>
+        </span>
+      </div>
+    </div>
+
+    <figure
+      class="relative"
+      data-hero
+      data-reveal="scale"
+      style="--d:220ms"
+      aria-label="Model replay: simulated seven-day price paths for a call and then a put with a $100 budget. Each path lands on the payoff curve at expiry; gains stay open while every loss stops at the $100 budget floor."
+    >
+      <div class="hero-aura" aria-hidden="true"></div>
+      <div data-tilt class="relative [transform-style:preserve-3d] will-change-transform">
+        <div class="frame overflow-hidden shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)]">
+          <div class="window-bar">
+            <span class="window-dots"><i></i><i></i><i></i></span>
+            <span class="min-w-0 truncate">model replay<span class="hidden xl:inline"> · K 100 · 7d</span><span class="hidden sm:inline"> · budget $100</span></span>
+            <span data-dir class="chip chip-up ml-auto shrink-0 whitespace-nowrap">↑ Up · call</span>
+          </div>
+          <div class="relative aspect-[560/350] w-full">
+            <canvas data-canvas class="absolute inset-0 h-full w-full touch-pan-y" aria-hidden="true"></canvas>
+          </div>
+          <div class="grid grid-cols-3 border-t border-line font-mono text-[12px]">
+            <div class="border-r border-line px-4 py-3"><div class="text-text-3">outcomes</div><div data-stat="n" class="mt-1 text-text">0</div></div>
+            <div class="border-r border-line px-4 py-3"><div class="text-text-3">worst</div><div data-stat="worst" class="mt-1 text-warn">—</div></div>
+            <div class="px-4 py-3"><div class="text-text-3">best</div><div data-stat="best" class="mt-1 text-up">—</div></div>
+          </div>
+        </div>
+
+        <div data-depth="2.4" class="hero-float bottom-[64px] left-[-20px]">
+          <div class="card w-[200px] p-3.5 font-mono text-[11px] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)]">
+            <div class="flex items-center justify-between text-text-3"><span data-hedge-note>engine · long perp</span><span class="live-dot" aria-hidden="true"></span></div>
+            <div class="mt-1.5 flex items-baseline gap-2"><span data-hedge-val class="text-[19px] text-up">+11.82</span><span class="text-text-3">units</span></div>
+            <svg viewBox="0 0 160 32" class="mt-2 h-8 w-full" aria-hidden="true">
+              <line x1="0" x2="160" y1="31.5" y2="31.5" stroke="rgba(255,255,255,.08)"></line>
+              <polyline data-hedge-spark fill="none" stroke="#3ddc97" stroke-width="1.5" stroke-linejoin="round" points=""></polyline>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <figcaption data-dither-clear class="mt-4 max-w-[680px] text-[12px] leading-5 text-text-3">Model replay on simulated prices: σ 80%, no fees or funding, and the engine closes at 97% of the budget lost. Your result is the account's actual equity; gaps can exceed the budget. Hover the chart to read any outcome.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero-aura {
+    position: absolute;
+    inset: -16% -12% -6%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(42% 46% at 50% 46%, rgb(255 255 255 / 0.085), transparent 72%);
+    animation: aura 16s var(--ease-strike) infinite alternate;
+  }
+  @keyframes aura {
+    from {
+      transform: translate3d(-4%, 2%, 0) scale(1);
+    }
+    to {
+      transform: translate3d(5%, -3%, 0) scale(1.08);
+    }
+  }
+  .hero-float {
+    position: absolute;
+    display: none;
+    will-change: transform;
+  }
+  @media (min-width: 1180px) {
+    .hero-float {
+      display: block;
+    }
+  }
+  .hero-float :global(.card) {
+    background: rgb(14 16 19 / 0.88);
+    backdrop-filter: blur(10px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-aura {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { mountHero } from "../../scripts/hero";
+  const el = document.querySelector<HTMLElement>("[data-hero]");
+  if (el) mountHero(el);
+</script>

@@ -1,0 +1,46 @@
+---
+title: How STRIKE works
+description: One account per position, a delta hedge on a perp, a budget floor and settlement in USDC.
+group: Concepts
+order: 1
+---
+
+import Callout from "../../components/docs/Callout.astro";
+
+STRIKE sells a synthetic call or put built from a perpetual future. You choose a market, a direction, a strike, an expiry and a USDC loss budget. A dedicated account then holds the option's delta in the perp until expiry, your early close, or the budget floor. You receive the account's actual equity after the hedge closes, pay every charge in USDC and never need to hold STRIKE.
+
+## The position account
+
+Each position gets its own account contract, created by your wallet and bound to it. Only that wallet can withdraw from it, and only once the position has settled or failed to open. The account holds the trading deposit; the prepaid engine fee sits in a separate escrow.
+
+## From quote to open
+
+1. **Quote.** The API prices the ticket and returns a quote signed with EIP-712 (domain "STRIKE"), with a deadline 90 seconds out. It lists every cost line and the actions needed on each network.
+2. **Create and fund.** You create the account and move the deposit and escrow into it.
+3. **Authorize.** The account checks the quote's signature, deadline, owner and single use, checks that it holds enough USDC and escrows the engine fee.
+
+The position shows **Opening** until the first fill confirms; partial fills show the actual exposure.
+
+## The hedge
+
+The account holds `q × Δ` of the perp, where `q` is the number of option units your budget buys and `Δ` is the Black–Scholes delta. Every 3 seconds the engine checks the floor; it rebalances when the hedge drifts more than 5% of `q`. As losses approach the budget it trims size at 70% and 90% of the budget used and closes at 97%. See [Budget and floor](/docs/budget-and-floor).
+
+## Settlement
+
+At expiry, on your close or at the floor, the close reason is latched and the hedge is closed reduce-only. The account then settles: final equity stays in the account for you to withdraw, and the unused engine fee returns from escrow.
+
+## Where each part runs
+
+| Network | What lives there |
+| --- | --- |
+| Elysium | STRIKE token, staking, buy-and-burn, staker USDC rewards |
+| HyperEVM | The account factory and position accounts, trading permissions, the engine-fee escrow |
+| HyperCore | Trading collateral and perp execution on Hyperliquid's order book |
+
+## Engine mode
+
+STRIKE runs in `mainnet` mode: every position account is its own Hyperliquid account, funded with Circle USDC, and every hedge is a real order on Hyperliquid. Nothing is simulated. Launch caps limit budgets to $1,000 per position, 100 positions and $25,000 of deposits open at once.
+
+<Callout tone="risk" title="Model, not a promise">
+The payoff chart on the ticket is the model's idealized value at expiry. Your result is the account's actual equity after fills, fees and funding, and gaps can push a loss past the budget. Read the [risk disclosure](/legal/risk).
+</Callout>

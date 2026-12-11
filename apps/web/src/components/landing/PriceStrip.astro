@@ -1,0 +1,138 @@
+---
+import { SITE } from "../../lib/site";
+// MKT-03: live mark, 24h change and a 24-hour sparkline for the pilot markets, read from the production API
+// (Hyperliquid mainnet data). Values older than 60 s are hidden rather than shown stale.
+---
+
+<section class="hairline border-b border-line">
+  <div class="container-x flex flex-wrap items-center gap-x-10 gap-y-4 py-5" data-prices>
+    <span class="eyebrow">Top markets</span>
+    {
+      ["BTC", "ETH"].map((s) => (
+        <a href={`${SITE.appUrl}/trade?market=${s}`} class="group flex items-center gap-3 font-mono text-[13px]" data-price={s}>
+          <span class="text-text transition-colors group-hover:text-white">{s}-PERP</span>
+          <svg viewBox="0 0 96 26" class="h-[26px] w-24 overflow-visible" aria-hidden="true">
+            <polyline data-spark fill="none" stroke="rgba(242,243,245,.55)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" pathLength="1" />
+            <circle data-spark-dot r="2.2" fill="#f2f3f5" opacity="0" />
+          </svg>
+          <span class="relative inline-flex overflow-hidden">
+            <span data-mark class="tabular-nums text-text-2 transition-colors duration-700">—</span>
+          </span>
+          <span data-chg class="tabular-nums text-text-3" />
+        </a>
+      ))
+    }
+    <span data-price-src class="ml-auto flex items-center gap-2 font-mono text-[11px] text-text-3"><span class="live-dot" aria-hidden="true"></span>Hyperliquid mainnet data</span>
+  </div>
+</section>
+
+<style>
+  [data-mark].tick-up {
+    color: var(--color-up);
+    transition-duration: 0ms;
+  }
+  [data-mark].tick-down {
+    color: var(--color-down);
+    transition-duration: 0ms;
+  }
+  [data-mark].roll {
+    animation: roll-in 420ms var(--ease-out-expo);
+  }
+  @keyframes roll-in {
+    from {
+      transform: translateY(70%);
+      opacity: 0.2;
+    }
+  }
+  [data-spark].draw {
+    stroke-dasharray: 1;
+    animation: spark-draw 1.4s var(--ease-out-expo) forwards;
+  }
+  @keyframes spark-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>
+
+<script>
+  import { SITE } from "../../lib/site";
+  import { onEnter, reduced } from "../../scripts/motion";
+  type M = { symbol: string; markPx: number; change24hPct: number; tick: number };
+  type Candle = { t: number; c: number };
+  const root = document.querySelector<HTMLElement>("[data-prices]");
+  const fmt = (n: number, tick: number) => n.toLocaleString("en-US", { minimumFractionDigits: tick < 1 ? 1 : 0, maximumFractionDigits: tick < 1 ? 1 : 0 });
+  const last = new Map<string, number>();
+
+  async function tick() {
+    if (!root || document.hidden) return;
+    try {
+      const r = await fetch(`${SITE.apiBase}/markets`);
+      if (!r.ok) throw new Error(String(r.status));
+      const d = (await r.json()) as { markets: M[]; asOf: number; source: string };
+      const fresh = Date.now() / 1000 - d.asOf <= 60;
+      for (const m of d.markets) {
+        const el = root.querySelector<HTMLElement>(`[data-price="${m.symbol}"]`);
+        if (!el) continue;
+        const mark = el.querySelector<HTMLElement>("[data-mark]")!;
+        const chg = el.querySelector<HTMLElement>("[data-chg]")!;
+        const prev = last.get(m.symbol);
+        mark.textContent = fresh ? fmt(m.markPx, m.tick) : "—";
+        if (fresh && prev !== undefined && prev !== m.markPx && !reduced()) {
+          const cls = m.markPx > prev ? "tick-up" : "tick-down";
+          mark.classList.remove("tick-up", "tick-down", "roll");
+          void mark.offsetWidth;
+          mark.classList.add(cls, "roll");
+          setTimeout(() => mark.classList.remove(cls), 650);
+        }
+        if (fresh) last.set(m.symbol, m.markPx);
+        chg.textContent = fresh ? `${m.change24hPct >= 0 ? "▲" : "▼"} ${Math.abs(m.change24hPct).toFixed(2)}%` : "";
+        chg.style.color = m.change24hPct >= 0 ? "var(--color-up)" : "var(--color-down)";
+        el.title = `${d.source} · ${new Date(d.asOf * 1000).toISOString().slice(11, 19)} UTC`;
+      }
+    } catch {
+      root.querySelectorAll<HTMLElement>("[data-mark]").forEach((m) => (m.textContent = "—"));
+      root.querySelectorAll<HTMLElement>("[data-chg]").forEach((m) => (m.textContent = ""));
+    }
+  }
+
+  // 24 hourly closes per market, drawn in once the strip is on screen.
+  async function sparks() {
+    if (!root) return;
+    for (const sym of ["BTC", "ETH"]) {
+      try {
+        const r = await fetch(`${SITE.apiBase}/markets/${sym}/candles?interval=1h`);
+        if (!r.ok) continue;
+        const d = (await r.json()) as { candles: Candle[] };
+        const closes = d.candles.slice(-24).map((c) => c.c);
+        if (closes.length < 2) continue;
+        const lo = Math.min(...closes);
+        const hi = Math.max(...closes);
+        const pts = closes.map((c, i) => [(i / (closes.length - 1)) * 96, 23 - ((c - lo) / (hi - lo || 1)) * 20] as const);
+        const el = root.querySelector<HTMLElement>(`[data-price="${sym}"]`);
+        const line = el?.querySelector<SVGPolylineElement>("[data-spark]");
+        const dot = el?.querySelector<SVGCircleElement>("[data-spark-dot]");
+        if (!line || !dot) continue;
+        const up = closes[closes.length - 1]! >= closes[0]!;
+        line.setAttribute("points", pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" "));
+        line.setAttribute("stroke", up ? "rgba(61,220,151,.8)" : "rgba(255,107,107,.8)");
+        const [lx, ly] = pts[pts.length - 1]!;
+        dot.setAttribute("cx", String(lx));
+        dot.setAttribute("cy", String(ly));
+        dot.setAttribute("fill", up ? "#3ddc97" : "#ff6b6b");
+        if (!reduced()) line.classList.add("draw");
+        dot.setAttribute("opacity", "1");
+      } catch {
+        /* the sparkline is decoration; the price still shows */
+      }
+    }
+  }
+
+  void tick();
+  setInterval(tick, 15_000);
+  if (root) onEnter(root, () => void sparks(), "0px");
+  setInterval(() => void sparks(), 300_000);
+</script>

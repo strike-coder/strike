@@ -1,0 +1,148 @@
+---
+import { callQuote, usd, PARAMS } from "../../lib/example";
+import Heading from "./Heading.astro";
+const fee = callQuote.engineFeeUsd;
+const utilities = [
+  { t: "Buy-and-burn", d: "80% of engine fees buys STRIKE on the market and burns it, in daily batches." },
+  { t: "USDC staking rewards", d: "20% of engine fees goes to stakers in USDC, plus a 26-week launch incentive." },
+  { t: "Fee-discount tiers", d: `Stakers get ${PARAMS.tierDiscountsPct.slice(1).join(", ")}% off the engine fee.` },
+];
+const tiers: { name: string; pct: number; start?: number; note: string }[] = [
+  { name: "Tier 1", pct: PARAMS.tierDiscountsPct[1]!, note: `−${PARAMS.tierDiscountsPct[1]}% engine fee` },
+  { name: "Tier 2", pct: PARAMS.tierDiscountsPct[2]!, note: `−${PARAMS.tierDiscountsPct[2]}% engine fee` },
+  { name: "Tier 3", pct: PARAMS.tierDiscountsPct[3]!, note: `−${PARAMS.tierDiscountsPct[3]}% engine fee` },
+];
+// Bars are drawn on a 0–20% scale so the top tier reads clearly.
+const scale = 20;
+const counters = ["Engine fees", "STRIKE burned", "USDC paid to stakers"];
+---
+
+<section class="section hairline" id="token">
+  <div class="container-x grid gap-12 lg:grid-cols-[1fr_1.1fr]">
+    <div>
+      <div class="eyebrow" data-reveal="fade">STRIKE token</div>
+      <Heading class="mt-4" lines={["Three utilities.", "None needed to trade."]} />
+      <p class="t-lead mt-6 max-w-md !text-[17px] !leading-7" data-reveal>STRIKE launches on Elysium with a fixed 1,000,000,000 supply. Its address appears here only after a verified launch.</p>
+      <div class="relative mt-8" data-utils>
+        <div class="absolute bottom-4 left-[15px] top-4 w-px bg-white/10" aria-hidden="true">
+          <div data-utils-line class="absolute inset-x-0 top-0 h-full origin-top bg-white/70" style="transform:scaleY(0)"></div>
+        </div>
+        <ul class="flex flex-col">
+          {
+            utilities.map((u, i) => (
+              <li class="util relative grid grid-cols-[32px_1fr] gap-4 py-4" data-util>
+                <span class="util-n relative z-10 flex h-[31px] w-[31px] items-center justify-center rounded-full border border-white/15 bg-bg font-mono text-[11px] text-text-3 transition-colors duration-500">0{i + 1}</span>
+                <div class="pt-1">
+                  <div class="text-[15px] text-text">{u.t}</div>
+                  <p class="mt-1 text-[14px] leading-6 text-text-2">{u.d}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <a href="/docs/token" class="link-arrow mt-6">How the token works <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="flex flex-col gap-4 lg:pt-10">
+      <div class="frame overflow-hidden" data-flow data-reveal="scale">
+        <div class="window-bar">
+          <span class="window-dots"><i></i><i></i><i></i></span>
+          <span>engine-fee flow<span class="hidden sm:inline"> · worked example</span></span>
+          <span class="ml-auto flex items-center gap-2 whitespace-nowrap"><span class="live-dot" aria-hidden="true"></span>daily batch</span>
+        </div>
+        <svg viewBox="0 0 480 250" class="block w-full" role="img" aria-label={`Engine fees of ${usd(fee)} split in a daily batch: 80%, ${usd(fee * 0.8)}, buys and burns STRIKE; 20%, ${usd(fee * 0.2)}, goes to stakers in USDC.`} data-flow-svg>
+          <pattern id="fl-dots" width="20" height="25" patternUnits="userSpaceOnUse"><rect x="10" y="8" width="1" height="1" fill="rgba(255,255,255,.05)"></rect></pattern>
+          <rect width="480" height="250" fill="url(#fl-dots)"></rect>
+          <path id="flow-burn" d="M240 74 C 240 118, 112 118, 112 164" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="10" stroke-linecap="round"></path>
+          <path id="flow-stake" d="M240 74 C 240 118, 368 118, 368 164" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3" stroke-linecap="round"></path>
+          <rect x="160" y="18" width="160" height="56" rx="12" fill="#121418" stroke="rgba(255,255,255,.4)"></rect>
+          <text x="240" y="40" text-anchor="middle" class="fl-t">Engine fees · USDC</text>
+          <text x="240" y="59" text-anchor="middle" class="fl-v" data-fee-src>{usd(fee)} · 7-day example</text>
+          <g transform="translate(34 34)">
+            <circle r="9" fill="#0e1013" stroke="rgba(255,255,255,.3)"></circle>
+            <line data-clock x1="0" y1="0" x2="0" y2="-6" stroke="#f2f3f5" stroke-width="1.5" stroke-linecap="round"></line>
+          </g>
+          <text x="50" y="38" class="fl-s">batch · 1 day</text>
+          <text x="150" y="132" class="fl-p" text-anchor="end">80%</text>
+          <text x="330" y="132" class="fl-p">20%</text>
+          <rect x="32" y="164" width="160" height="64" rx="12" fill="#121418" stroke="rgba(255,255,255,.3)" data-burn-node></rect>
+          <text x="112" y="186" text-anchor="middle" class="fl-t">Buy-and-burn</text>
+          <text x="112" y="206" text-anchor="middle" class="fl-v">{usd(fee * 0.8)} → STRIKE</text>
+          <text x="112" y="220" text-anchor="middle" class="fl-s" data-burn-count>burned · 0 batches</text>
+          <rect x="288" y="164" width="160" height="64" rx="12" fill="#121418" stroke="rgba(255,255,255,.3)"></rect>
+          <text x="368" y="186" text-anchor="middle" class="fl-t">Stakers</text>
+          <text x="368" y="206" text-anchor="middle" class="fl-v">{usd(fee * 0.2)} in USDC</text>
+          <rect x="308" y="214" width="120" height="3" rx="1.5" fill="rgba(255,255,255,.08)"></rect>
+          <rect x="308" y="214" width="0" height="3" rx="1.5" fill="#3ddc97" data-stake-bar></rect>
+          <g data-flow-particles></g>
+        </svg>
+        <div class="border-t border-line p-5" data-tiers>
+          <div class="mb-3 flex justify-between font-mono text-[11px] uppercase tracking-[0.08em] text-text-3"><span>Staking discounts</span><span>engine fee</span></div>
+          <ul class="flex flex-col gap-2.5 font-mono text-[12px]">
+            {
+              tiers.map((t) => (
+                <li class="grid grid-cols-[112px_1fr] items-center gap-4">
+                  <span class="text-text">{t.name}</span>
+                  <span class="flex flex-col gap-1">
+                    <span class="relative h-1.5 rounded-full bg-white/[0.06]">
+                      <span data-tier-bar data-pct={t.pct} data-start={t.start ?? 0} class:list={["absolute inset-y-0 w-0 rounded-full transition-[width] duration-1000", t.start ? "bg-white" : "bg-white/70"]} style={`left:${((t.start ?? 0) / scale) * 100}%;transition-timing-function:var(--ease-out-expo)`} />
+                    </span>
+                    <span class="text-[11px] text-text-3">{t.note}</span>
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-4" data-stagger="90">
+        {
+          counters.map((c) => (
+            <div class="card spot p-4">
+              <div class="eyebrow !text-[10px]">{c}</div>
+              <div class="mt-2 flex items-center gap-2 font-mono text-[13px] text-text-3">
+                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-white/40" aria-hidden="true" />
+                Live after launch
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  [data-flow-svg] :global(.fl-t) {
+    fill: #f2f3f5;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: var(--font-sans);
+  }
+  [data-flow-svg] :global(.fl-v) {
+    fill: #9ba1ab;
+    font-size: 11px;
+    font-family: var(--font-mono);
+  }
+  [data-flow-svg] :global(.fl-s) {
+    fill: #767c88;
+    font-size: 10px;
+    font-family: var(--font-mono);
+  }
+  [data-flow-svg] :global(.fl-p) {
+    fill: #f2f3f5;
+    font-size: 12px;
+    font-family: var(--font-mono);
+  }
+  .util.is-on .util-n {
+    color: #0b0c0e;
+    background: #f2f3f5;
+    border-color: #f2f3f5;
+  }
+</style>
+
+<script>
+  import { mountTokenFlow } from "../../scripts/token-flow";
+  const root = document.querySelector<HTMLElement>("#token");
+  if (root) mountTokenFlow(root);
+</script>

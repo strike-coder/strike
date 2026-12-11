@@ -1,0 +1,14 @@
+---
+/**
+ * CA badge (MKT-01, TOK-02). Static HTML always renders the pre-launch state; the token script swaps in the
+ * verified address from the production token record. No placeholder or zero address is ever rendered.
+ */
+---
+
+<span data-ca-badge class="inline-flex h-8 items-center gap-2 rounded-full border border-line bg-bg-raised px-3 font-mono text-[12px]">
+  <span class="text-accent">CA</span>
+  <span data-ca-text class="text-text-2" title="The STRIKE address appears here only after a verified launch.">soon</span>
+  <button data-ca-copy type="button" hidden class="text-text-3 transition-colors hover:text-text" aria-label="Copy the STRIKE contract address">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+  </button>
+</span>

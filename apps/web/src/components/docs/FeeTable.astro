@@ -1,0 +1,33 @@
+---
+import { PARAMS } from "../../lib/example";
+const rows = [
+  { charge: "Opening fee", basis: `${PARAMS.openingFeeBps} bps of face notional F, once, on the first confirmed fill`, paid: "USDC", to: "Treasury (operations)" },
+  { charge: "Engine fee", basis: `${PARAMS.engineFeeBpsPerDay} bps of entry F per 24 h, prepaid for the term, accrued hourly; unused part refunded`, paid: "USDC", to: "Fee collector → 80% STRIKE buy-and-burn, 20% stakers in USDC" },
+  { charge: "Staker discount", basis: `${PARAMS.tierDiscountsPct.slice(1).join(", ")}% off the engine fee by tier`, paid: "—", to: "—" },
+];
+---
+
+<div class="not-prose card overflow-x-auto">
+  <table class="w-full text-[13px]">
+    <thead class="bg-bg-inset font-mono text-[11px] uppercase tracking-[0.08em] text-text-3">
+      <tr>
+        <th class="px-4 py-2.5 text-left font-medium">Charge</th>
+        <th class="px-4 py-2.5 text-left font-medium">Basis</th>
+        <th class="px-4 py-2.5 text-left font-medium">Paid in</th>
+        <th class="px-4 py-2.5 text-left font-medium">Goes to</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((r) => (
+          <tr class="border-t border-line align-top">
+            <td class="px-4 py-3 text-text">{r.charge}</td>
+            <td class="px-4 py-3 text-text-2">{r.basis}</td>
+            <td class="px-4 py-3 text-text-2">{r.paid}</td>
+            <td class="px-4 py-3 text-text-2">{r.to}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

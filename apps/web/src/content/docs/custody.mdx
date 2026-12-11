@@ -1,0 +1,38 @@
+---
+title: Custody and withdrawals
+description: Who controls the funds in a position, what the backend can and cannot do, and how to exit if the site is down.
+group: Trust and safety
+order: 2
+---
+
+import Callout from "../../components/docs/Callout.astro";
+
+STRIKE is non-custodial. Your wallet signs every transaction; the backend prices quotes, indexes chains and serves pages, and never holds user keys.
+
+## Who can move what
+
+| Party | Can | Cannot |
+| --- | --- | --- |
+| Your wallet | Create, fund and authorize a position, request a close, withdraw after settlement, stake | Withdraw while exposure is open |
+| Engine operator | Run the account's hedge on Hyperliquid through a per-position API wallet, return its USDC to HyperEVM, settle from the USDC actually returned, refund the unused engine fee | Withdraw to itself, send funds anywhere but your wallet, or settle while funds remain on Hyperliquid |
+| Quote signer | Sign quotes your account checks before authorizing | Move any funds |
+| Admin console | Reveal the token record, switch flags and banners, activate manifests | Move user funds |
+| Owner (2-of-3 Safe `0x503E…552e`) | Change contract settings, operators and pauses | Move user funds |
+
+## Withdrawals
+
+A position account pays out only to the wallet that created it, and only when it is Settled, failed to open, or was never authorized. The app never offers another destination.
+
+Settlement uses what actually came back: the account settles from the USDC returned from Hyperliquid to HyperEVM, and refuses to settle while any of its funds remain on Hyperliquid.
+
+## If the site is down
+
+The position account is a contract on chain. The app's [limited-mode page](https://app.trystrike.pro/rescue) reads it from the network's public RPC and sends the owner's `requestClose()` and, once the position has settled, `withdraw()`; any block explorer or wallet that can call a contract does the same. The account address is on the position page and in its receipt. If the engine goes silent for 30 minutes, or two hours pass after expiry, the owner can take over from the same page: close the hedge on Hyperliquid, bring the USDC back to HyperEVM and settle with the engine fee refunded. An account that was never authorized can be withdrawn at any time.
+
+## Pauses
+
+New exposure can be paused by a flag or by the contracts' pause role. A pause blocks quotes and opens only: closing and withdrawing keep working.
+
+<Callout tone="info" title="Keys">
+The active manifest names the engine operator and the quote signer; the contracts themselves are owned by the 2-of-3 Safe. Neither the operator nor the Safe can move a position's funds anywhere but back to its owner.
+</Callout>

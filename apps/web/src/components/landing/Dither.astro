@@ -1,0 +1,22 @@
+---
+/** Decorative round-dot dither layer (see scripts/dither.ts). Sits behind section content and ignores the pointer. */
+interface Props {
+  variant: "hero" | "band" | "chart";
+  class?: string;
+  strength?: number;
+  /** graphite (default), ice or steel; `?dither=<name>` in the address overrides it for a quick comparison. */
+  palette?: "graphite" | "ice" | "steel";
+  /** Live input for a field that takes one (read each frame from data-k, eased). */
+  k?: number;
+}
+const { variant, class: cls = "", strength = 1, palette = "graphite", k } = Astro.props;
+---
+
+<div class:list={["pointer-events-none absolute -z-10 overflow-hidden", cls]} aria-hidden="true">
+  <canvas data-dither={variant} data-strength={strength} data-palette={palette} data-k={k} class="dither-dots block"></canvas>
+</div>
+
+<script>
+  import { mountAllDither } from "../../scripts/dither";
+  mountAllDither();
+</script>

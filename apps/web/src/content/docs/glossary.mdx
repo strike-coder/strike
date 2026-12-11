@@ -1,0 +1,31 @@
+---
+title: Glossary
+description: The terms used across STRIKE's app and docs.
+group: Help
+order: 2
+---
+
+| Term | Meaning |
+| --- | --- |
+| B (budget) | Your USDC loss budget; the engine reduces, then closes, exposure as losses approach it |
+| E₀ | Account equity just before the opening fee and the first fill |
+| E (risk equity) | Opening collateral plus realized P&L, signed funding, trading fees and unrealized P&L at the oracle mark |
+| L (loss) | `max(0, E₀ + net external cash flows − E)` |
+| F (face notional) | `q × entry oracle price`; the basis for the opening and engine fees |
+| q (option units) | Budget ÷ model value per unit, fixed between budget reductions |
+| σ | Annualized volatility from 168 hourly log returns, × 1.10 |
+| τ | Remaining seconds ÷ 31,536,000 |
+| Delta | `N(d₁)` for a call, `N(d₁) − 1` for a put |
+| Floor bands | Resize points at 70% and 90% of the budget lost; close at 97% |
+| Engine fee | 2 bps of entry F per day, prepaid into escrow, accrued hourly; the unused part is refunded |
+| Fee collector | The HyperEVM contract that sends accrued engine fees to Elysium in daily batches |
+| Burn queue | The burn share held back while the STRIKE market is stale or too thin |
+| Tier snapshot | The daily staking-tier record sent from Elysium to HyperEVM and applied at quote time |
+| Deployment manifest | The signed list of an environment's contracts and parameters |
+| Engine mode | `mainnet`: real orders on Hyperliquid for every position |
+| Provisional, finalized | Chain records before and after the network's confirmation depth |
+| HyperCore | Hyperliquid's order-book layer for perps and spot |
+| HyperEVM | Hyperliquid's EVM layer: chain 999 |
+| Elysium | Kinetiq's L2 that settles to HyperEVM: chain 99901 |
+| Launch platform | Where STRIKE launches on Elysium and trades against HYPE |
+| CA | Contract address |

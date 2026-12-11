@@ -1,0 +1,69 @@
+---
+import Logo from "./Logo.astro";
+import CaBadge from "./CaBadge.astro";
+import { NAV, SITE } from "../lib/site";
+const path = Astro.url.pathname;
+---
+
+<header data-header class="sticky top-0 z-40 border-b border-transparent bg-bg/80 backdrop-blur-md transition-colors">
+  <div class="container-x flex h-[72px] items-center gap-8">
+    <a href="/" aria-label="STRIKE home" class="flex shrink-0 items-center"><Logo /></a>
+    <nav aria-label="Main" class="hidden items-center gap-1 md:flex">
+      {
+        NAV.map((n) => (
+          <a href={n.href} class:list={["rounded-lg px-3 py-2 text-[14px] transition-colors hover:text-text", path.startsWith(n.href) && n.href !== "/" ? "text-text" : "text-text-2"]}>
+            {n.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="ml-auto flex items-center gap-3">
+      <span class="hidden sm:inline-flex"><CaBadge /></span>
+      <a href={SITE.appUrl} class="btn btn-primary btn-sm">Launch app</a>
+      <button data-menu-toggle type="button" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </button>
+    </div>
+  </div>
+  <div aria-hidden="true" data-progress class="pointer-events-none absolute inset-x-0 -bottom-px h-px origin-left bg-[linear-gradient(90deg,rgb(255_255_255/0.05),rgb(255_255_255/0.7))]" style="transform:scaleX(0)"></div>
+  <div id="mobile-menu" data-menu hidden class="border-t border-line bg-bg md:hidden">
+    <nav aria-label="Mobile" class="container-x flex flex-col">
+      {
+        NAV.map((n) => (
+          <a href={n.href} class="border-b border-line py-4 text-[15px] text-text-2">
+            {n.label}
+          </a>
+        ))
+      }
+      <div class="flex items-center justify-between py-4">
+        <CaBadge />
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  const bar = document.querySelector<HTMLElement>("[data-progress]");
+  let queued = false;
+  const onScroll = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      header?.classList.toggle("border-line", window.scrollY > 8);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+    });
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const menu = document.querySelector<HTMLElement>("[data-menu]");
+  toggle?.addEventListener("click", () => {
+    const open = menu?.hidden ?? false;
+    if (menu) menu.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+</script>

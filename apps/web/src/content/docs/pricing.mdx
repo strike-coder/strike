@@ -1,0 +1,67 @@
+---
+title: Pricing and volatility
+description: Black–Scholes with zero carry on realized volatility, sizing to the budget and the reasons a quote is refused.
+group: Concepts
+order: 2
+---
+
+import Callout from "../../components/docs/Callout.astro";
+import KeyFacts from "../../components/docs/KeyFacts.astro";
+import { callQuote, putQuote, callBs, usd, num, PARAMS } from "../../lib/example";
+
+Every quote, the app's ticket and every number on this site come from one TypeScript pricing package. It is tested against the whitepaper's worked example to the cent.
+
+## The model
+
+STRIKE prices one option unit with Black–Scholes, zero carry and a zero rate:
+
+- `d₁ = (ln(S ÷ K) + σ²τ ÷ 2) ÷ (σ√τ)` and `d₂ = d₁ − σ√τ`
+- Call value `S·N(d₁) − K·N(d₂)`; put value `K·N(−d₂) − S·N(−d₁)`
+- Delta `N(d₁)` for a call and `N(d₁) − 1` for a put
+- `τ` is the remaining seconds divided by 31,536,000
+
+`S` is Hyperliquid's oracle price for the market and `K` is your strike.
+
+## Volatility
+
+`σ = √(8,760 × mean of the 168 squared hourly log returns) × 1.10`
+
+The estimator reads 169 consecutive hourly oracle readings ending at the current or previous hour. A single missing hour refuses the quote rather than filling the gap, and each market has bounds outside which quotes stop. The estimator is versioned (`rv-169h-msq-x1.10-v1`) and the version travels with every quote.
+
+## Sizing to your budget
+
+Your budget `B` buys `q = B ÷ model value per unit` option units. The opening hedge is `q × Δ` units of the perp, and the face notional is `F = q × S`. F is the basis for the opening and engine fees and must stay at or below 25 × B.
+
+## Worked example
+
+S = K = $100, σ = 80%, 7 days, budget $100 (golden vector T01):
+
+<KeyFacts items={[
+  { label: "Model call value", value: usd(callQuote.modelValue), note: "per unit" },
+  { label: "Option units q", value: num(callQuote.units), note: "budget ÷ value" },
+  { label: "Delta", value: num(callBs.delta, 4), note: "N(d₁)" },
+  { label: "Opening hedge, call", value: `+${num(callQuote.hedgeUnits)} units`, note: usd(callQuote.hedgeUsd, 0) },
+  { label: "Opening hedge, put", value: `${num(putQuote.hedgeUnits)} units`, note: "same inputs as a put" },
+  { label: "Face notional F", value: usd(callQuote.notional), note: `${num(callQuote.notionalMultiple, 1)} × budget` },
+]} />
+
+## Strikes and terms
+
+The grid offers strikes from {PARAMS.strikeRangePct[0]}% to {PARAMS.strikeRangePct[1]}% of spot in {PARAMS.strikeStepPct}% steps, rounded to the market's tick, and terms of {PARAMS.termsDays.join(", ")} days. Each cell shows F as a multiple of the budget; cells above 25× are disabled.
+
+## Why a quote can be refused
+
+| Reason | What it means |
+| --- | --- |
+| Notional cap | F would exceed 25 × the budget; pick a strike nearer the money, a longer term or a smaller budget |
+| Stale oracle | The oracle reading is too old to price against |
+| Volatility unavailable | One of the 169 hourly readings is missing |
+| Volatility out of bounds | σ sits outside the market's configured range |
+| Model value not positive | The option is too far out of the money to price |
+| Below venue minimum | The opening hedge would be smaller than the venue's minimum order |
+| Budget or strike out of range | The ticket is outside the current limits |
+| New exposure paused | Opens are paused; closes and withdrawals still work |
+
+<Callout tone="info" title="Quotes expire">
+A quote is signed with a {PARAMS.quoteTtlSeconds}-second deadline. When it runs out, the app marks it stale and one click re-prices it at current prices.
+</Callout>

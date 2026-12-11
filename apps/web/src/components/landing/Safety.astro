@@ -1,0 +1,133 @@
+---
+import Dither from "./Dither.astro";
+import { callQuote, day2, usd } from "../../lib/example";
+import Heading from "./Heading.astro";
+const events = [
+  ["AccountCreated", "0x7a3f…c210"],
+  ["QuoteAuthorized", "0x19be…44ab"],
+  ["Opened", "0xc0d2…91f7"],
+  ["Settled", "0x5e81…0b3c"],
+  ["Withdrawn", "0x2f6a…e815"],
+];
+---
+
+<section class="section hairline relative">
+  <Dither variant="band" class="inset-x-0 -top-[110px] h-[180px] w-full" />
+  <div class="container-x">
+    <div class="grid gap-8 lg:grid-cols-2 lg:items-end">
+      <div>
+        <div class="eyebrow" data-reveal="fade">Custody and records</div>
+        <Heading class="mt-4" lines={["Your account.", "Your record of it."]} />
+      </div>
+      <p class="t-lead max-w-md !text-[17px] !leading-7 lg:justify-self-end" data-reveal>Non-custodial by construction: one account per position, bound to your wallet, with every step written down where you can check it.</p>
+    </div>
+    <div class="mt-14 grid gap-4 md:grid-cols-2" data-stagger="110" data-safety>
+      <article class="card spot overflow-hidden" data-sf="receipts">
+        <div class="h-[188px] border-b border-line bg-bg-inset px-5 py-4 font-mono text-[12px]" aria-hidden="true">
+          <div class="mb-2 flex justify-between text-[11px] text-text-3"><span>receipt · position 0x7a3f…c210</span><span data-r-dl class="opacity-0 transition-opacity">JSON ↓</span></div>
+          {
+            events.map(([e, h]) => (
+              <div data-ev class="flex items-center gap-3 py-[3px] opacity-0 transition-[opacity,transform] duration-500" style="transform:translateY(4px)">
+                <span class="w-[118px] shrink-0 text-text">{e}</span>
+                <span data-hash data-full={h} class="hidden text-text-3 sm:inline" />
+                <span data-chip class="chip chip-warn ml-auto !h-5">provisional</span>
+              </div>
+            ))
+          }
+        </div>
+        <div class="p-6">
+          <h3 class="t-h3">Every position leaves a receipt</h3>
+          <p class="mt-2 text-[15px] leading-7 text-text-2">Transaction hashes, fills, fees and the manifest it opened under, downloadable as JSON. Provisional and finalized records are labelled apart.</p>
+        </div>
+      </article>
+      <article class="card spot overflow-hidden" data-sf="fee" data-detail={`closed on day 2 · ${usd(day2.accrued)} charged for ${day2.hours} hours`}>
+        <div class="flex h-[188px] flex-col justify-center gap-4 border-b border-line bg-bg-inset px-5 font-mono text-[12px]" aria-hidden="true">
+          <div class="relative flex items-center justify-between">
+            <span class="absolute inset-x-6 top-1/2 h-px bg-white/10"></span>
+            <span data-cv-line class="absolute left-6 top-1/2 h-px w-0 bg-white/60"></span>
+            {
+              ["escrowed", "accruing", "refunded"].map((s, i) => (
+                <span data-cv={i} class="chip relative z-10 bg-bg-inset transition-colors duration-300">
+                  {s}
+                </span>
+              ))
+            }
+          </div>
+          <div class="min-h-[18px] text-text-2" data-cv-detail></div>
+          <div class="flex items-center justify-between text-text-3">
+            <span>prepaid {usd(callQuote.engineFeeUsd)} · charged per hour open</span>
+            <span data-cv-pay class="text-up opacity-0 transition-opacity duration-500">+{usd(day2.refund)} USDC</span>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 class="t-h3">The unused engine fee comes back</h3>
+          <p class="mt-2 text-[15px] leading-7 text-text-2">The engine fee is prepaid into escrow and charged only for the hours the position is open. Close early and the rest returns with your withdrawal.</p>
+        </div>
+      </article>
+      <article class="card spot overflow-hidden" data-sf="owner">
+        <div class="flex h-[188px] flex-col justify-center gap-2 border-b border-line bg-bg-inset px-5 font-mono text-[12px]" aria-hidden="true">
+          <div><span class="text-text-3">function</span> <span class="text-text">withdraw</span>() <span class="text-text-3">onlyOwner</span></div>
+          <div class="text-text-3">// pays the bound owner, nobody else</div>
+          <div data-call="0" class="mt-2 flex items-center gap-2 text-text-2 opacity-0 transition-opacity duration-300">
+            <span>owner → withdraw() →</span><span data-res class="text-up"></span>
+          </div>
+          <div data-call="1" class="flex items-center gap-2 text-text-2 opacity-0 transition-opacity duration-300">
+            <span>anyone else → withdraw() →</span><span data-res class="text-down"></span>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 class="t-h3">Only the owner can withdraw</h3>
+          <p class="mt-2 text-[15px] leading-7 text-text-2">Funds leave a position account only to the wallet that created it. Close and withdraw stay on chain even if this site is down.</p>
+        </div>
+      </article>
+      <article class="card spot overflow-hidden" data-sf="exposure">
+        <div class="flex h-[188px] flex-col justify-center gap-3.5 border-b border-line bg-bg-inset px-5 font-mono text-[12px]" aria-hidden="true">
+          <div class="flex items-center gap-3">
+            <span class="chip chip-accent w-[72px] justify-center">opening</span>
+            <span class="relative h-1.5 w-20 shrink-0 overflow-hidden rounded-full bg-white/[0.07]"><i data-open-bar class="absolute inset-y-0 left-0 w-0 bg-white" /></span>
+            <span data-open-text class="truncate text-text-2">filled 0.00 of 1.00</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="chip chip-warn w-[72px] justify-center">closing</span>
+            <span class="relative h-1.5 w-20 shrink-0 overflow-hidden rounded-full bg-white/[0.07]"><i data-close-bar class="absolute inset-y-0 left-0 w-0 bg-warn" /></span>
+            <span data-close-text class="truncate text-text-3">reason: floor · waiting</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="chip w-[72px] justify-center">settled</span>
+            <span data-settled class="text-text-3">—</span>
+          </div>
+        </div>
+        <div class="p-6">
+          <h3 class="t-h3">Opening and Closing show real exposure</h3>
+          <p class="mt-2 text-[15px] leading-7 text-text-2">Partial fills and remaining size are shown as they are, with the latched close reason, the last oracle reading and the last engine action.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  [data-sf] :global(.shake) {
+    animation: shake 420ms var(--ease-strike);
+  }
+  @keyframes shake {
+    20% {
+      transform: translateX(-3px);
+    }
+    40% {
+      transform: translateX(3px);
+    }
+    60% {
+      transform: translateX(-2px);
+    }
+    80% {
+      transform: translateX(2px);
+    }
+  }
+</style>
+
+<script>
+  import { mountSafety } from "../../scripts/safety";
+  const root = document.querySelector<HTMLElement>("[data-safety]");
+  if (root) mountSafety(root);
+</script>

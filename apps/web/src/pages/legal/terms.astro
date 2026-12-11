@@ -1,0 +1,57 @@
+---
+import Legal from "../../layouts/Legal.astro";
+const sections = [
+  {
+    title: "Who these terms apply to",
+    body: [
+      "These terms apply to the STRIKE website, documentation and app (together, the Interface). By connecting a wallet or using the Interface you accept them. If you do not accept them, do not use the Interface.",
+      "The legal entity that operates the Interface, its address and its governing law will be named here in the counsel-approved version.",
+    ],
+  },
+  {
+    title: "What the Interface is",
+    body: [
+      "The Interface lets you read prices, request quotes and build transactions that your own wallet signs. It does not hold your funds or your keys. Position accounts, the fee escrow and the staking contracts are smart contracts on public networks.",
+      "Positions use real USDC and trade real perpetual futures on Hyperliquid through accounts that belong to your positions. Launch caps limit budgets and open deposits and may change.",
+    ],
+  },
+  {
+    title: "Your responsibilities",
+    body: [
+      "You are responsible for your wallet, its keys and recovery phrase, and every transaction you sign. STRIKE never asks for your recovery phrase.",
+      "You confirm that you may lawfully use the Interface where you live, that you are not subject to sanctions, and that you will not use it to break any law. Access may be restricted in some jurisdictions.",
+    ],
+  },
+  {
+    title: "Risk",
+    body: [
+      "Synthetic options can lose money quickly. The loss budget is a target the engine works to, not a guarantee: gaps, thin order books or delayed closes can push a loss past it. Read the <a class=\"link\" href=\"/legal/risk\">risk disclosure</a> before you trade.",
+      "Payoff charts and examples are models with fixed inputs, not predictions or promises.",
+    ],
+  },
+  {
+    title: "The STRIKE token",
+    body: [
+      "You do not need STRIKE to use the Interface. Nothing on the Interface is investment, legal or tax advice, or an offer to buy or sell STRIKE.",
+      "Only one STRIKE address is official: the one shown on this site after a verified launch. On-chain transactions are final and cannot be reversed by anyone.",
+    ],
+  },
+  {
+    title: "Fees",
+    body: ["Each charge appears on the quote before you authorize it. Rates are set by the active deployment manifest and may change for new positions; a change never alters a position already open."],
+  },
+  {
+    title: "No warranty",
+    body: [
+      "The Interface and the contracts are provided as they are, without warranties of any kind. No review removes the risk of bugs. Networks, venues and third-party services the Interface relies on can fail or change.",
+      "To the extent the law allows, the operator is not liable for losses arising from your use of the Interface, the networks it connects to or the contracts it calls.",
+    ],
+  },
+  {
+    title: "Changes",
+    body: ["These terms may change. The date at the top shows the latest version. Material changes are announced in the app, which asks you to accept the new version before your next authorization."],
+  },
+];
+---
+
+<Legal title="Terms of use" description="The terms that apply to the STRIKE website, docs and app." updated="8 December 2026" sections={sections} />

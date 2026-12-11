@@ -1,0 +1,41 @@
+---
+title: Deployment manifest
+description: The signed document that lists an environment's chains, contracts, token addresses and parameters.
+group: Developers
+order: 2
+---
+
+import Callout from "../../components/docs/Callout.astro";
+
+STRIKE runs from one signed deployment manifest. Moving to new contracts or changing limits and markets is a manifest change, not a code change.
+
+## What it contains
+
+| Field | Contents |
+| --- | --- |
+| `version`, `env`, `engineMode` | Identity of the manifest and the engine mode it runs in |
+| `chains` | The HyperEVM and Elysium chain IDs |
+| `contracts` | For each contract: chain ID, address, implementation version, ABI hash and deploy block |
+| `tokens` | STRIKE and USDC addresses and decimals |
+| `params` | Fees, floors, caps, terms, cooldowns and tier thresholds |
+| `markets` | Enabled markets with tick, size decimals, budget limit and volatility bounds |
+| `roles` | Owner, engine operator and quote signer |
+| `signature` | The signer, the digest of the canonical JSON and the signature |
+
+## How it is used
+
+- The app builds transactions only to addresses listed in the active manifest.
+- Uploading a manifest checks its digest, its signature against the environment's manifest signer and that code exists at every address. Only one manifest is active per environment.
+- Every position pins the manifest version it opened under, so a later change never alters an open position's contracts.
+- The active manifest is served at `/api/v1/manifest` and listed on [Network and contracts](/docs/contracts).
+
+## Verifying a manifest
+
+1. Fetch `/api/v1/manifest` and remove the `signature` field.
+2. Serialize the rest as canonical JSON: keys sorted at every level, no spaces.
+3. Hash it with keccak-256 and compare with `signature.digest`.
+4. Recover the signer from `signature.sig` over the digest (EIP-191) and compare it with the published manifest signer.
+
+<Callout tone="info" title="Signer">
+Mainnet manifests are signed by `0x4cA9e02c107ec7dd720A294b74867C85844dE2cb`. The API refuses any manifest with a different signer.
+</Callout>

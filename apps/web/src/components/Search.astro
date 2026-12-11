@@ -1,0 +1,97 @@
+---
+/** Docs search (Ctrl K) over a prebuilt index at /search.json. */
+interface Props {
+  variant?: "button" | "field";
+}
+const { variant = "button" } = Astro.props;
+---
+
+{
+  variant === "button" ? (
+    <button data-search-open type="button" class="flex h-9 w-full items-center gap-2 rounded-lg border border-line bg-bg-inset px-3 text-left text-[13px] text-text-3 hover:border-line-strong">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+      Search docs
+      <kbd class="ml-auto rounded border border-line px-1.5 font-mono text-[11px]">Ctrl K</kbd>
+    </button>
+  ) : (
+    <button data-search-open type="button" class="flex h-12 w-full max-w-xl items-center gap-3 rounded-xl border border-line bg-bg-raised px-4 text-left text-[15px] text-text-3 hover:border-line-strong">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+      Search the docs
+      <kbd class="ml-auto rounded border border-line px-1.5 font-mono text-[11px]">Ctrl K</kbd>
+    </button>
+  )
+}
+
+<dialog data-search class="m-auto w-[min(640px,calc(100vw-32px))] rounded-2xl border border-line bg-bg-raised p-0 text-text backdrop:bg-black/60 backdrop:backdrop-blur-sm">
+  <div class="flex items-center gap-3 border-b border-line px-4">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="text-text-3" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+    <input data-search-input type="search" placeholder="Search fees, floor, staking, contracts…" class="h-14 flex-1 bg-transparent text-[15px] outline-none placeholder:text-text-3" aria-label="Search the docs" autocomplete="off" />
+    <kbd class="rounded border border-line px-1.5 font-mono text-[11px] text-text-3">Esc</kbd>
+  </div>
+  <ul data-search-results class="max-h-[60vh] overflow-y-auto p-2" role="listbox"></ul>
+</dialog>
+
+<script>
+  type Entry = { slug: string; title: string; description: string; group: string; headings: { slug: string; text: string }[]; text: string };
+  const dialog = document.querySelector<HTMLDialogElement>("[data-search]");
+  const input = dialog?.querySelector<HTMLInputElement>("[data-search-input]");
+  const list = dialog?.querySelector<HTMLUListElement>("[data-search-results]");
+  let index: Entry[] | null = null;
+  async function load() {
+    if (index) return index;
+    const r = await fetch("/search.json");
+    index = (await r.json()) as Entry[];
+    return index;
+  }
+  function render(q: string) {
+    if (!list || !index) return;
+    const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const hits: { href: string; title: string; sub: string; score: number }[] = [];
+    for (const e of index) {
+      const hay = `${e.title} ${e.description} ${e.text}`.toLowerCase();
+      if (terms.length && !terms.every((t) => hay.includes(t))) continue;
+      const titleHit = terms.some((t) => e.title.toLowerCase().includes(t)) ? 2 : 0;
+      hits.push({ href: `/docs/${e.slug}`, title: e.title, sub: `${e.group} · ${e.description}`, score: titleHit + 1 });
+      for (const h of e.headings) if (terms.length && terms.every((t) => h.text.toLowerCase().includes(t))) hits.push({ href: `/docs/${e.slug}#${h.slug}`, title: `${e.title} › ${h.text}`, sub: e.group, score: 3 });
+    }
+    hits.sort((a, b) => b.score - a.score);
+    list.replaceChildren(
+      ...(hits.length
+        ? hits.slice(0, 12).map((h) => {
+            const li = document.createElement("li");
+            const a = document.createElement("a");
+            a.href = h.href;
+            a.className = "block rounded-lg px-3 py-2.5 hover:bg-white/5 focus:bg-white/5 focus:outline-none";
+            const t = document.createElement("div");
+            t.className = "text-[14px] text-text";
+            t.textContent = h.title;
+            const s = document.createElement("div");
+            s.className = "mt-0.5 truncate text-[12px] text-text-3";
+            s.textContent = h.sub;
+            a.append(t, s);
+            li.append(a);
+            return li;
+          })
+        : [Object.assign(document.createElement("li"), { className: "px-3 py-6 text-center text-[14px] text-text-3", textContent: "No pages match." })]),
+    );
+  }
+  async function open() {
+    if (!dialog || !input) return;
+    dialog.showModal();
+    input.value = "";
+    await load();
+    render("");
+    input.focus();
+  }
+  document.querySelectorAll("[data-search-open]").forEach((b) => b.addEventListener("click", () => void open()));
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      void open();
+    }
+  });
+  input?.addEventListener("input", () => render(input.value));
+  dialog?.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+</script>

@@ -1,0 +1,185 @@
+---
+import { blackScholes } from "@strike/core";
+import { callQuote, settlement, usd } from "../../lib/example";
+
+// Three fixed scenarios on the worked example (call, K 100, 7 days, $100 budget), replayed as a timeline.
+// Model values from the shared pricing package; the gap scenario ends on the whitepaper's settlement example (T09).
+const q = callQuote.units;
+const B = 100;
+
+type Point = { S: number; d: number; pnl: number; hedge: number; delta: number; risk: number };
+const series = (prices: number[], endDay: number): Point[] =>
+  prices.map((S, i) => {
+    const d = (endDay * i) / (prices.length - 1);
+    const r = blackScholes({ spot: S, strike: 100, tau: (7 - d) / 365, sigma: 0.8, isCall: true });
+    const pnl = q * r.value - B;
+    return { S, d, pnl, hedge: q * r.delta, delta: r.delta, risk: Math.max(0, -pnl) / B };
+  });
+
+const rally = series([100, 100.6, 99.8, 101.2, 102.5, 101.9, 103.8, 105.1, 104.6, 106.4, 107.2, 108], 2);
+const drift = series([100, 99.4, 99.9, 98.7, 98.1, 98.6, 97.4, 97.9, 96.8, 96.3, 96.6, 96], 3);
+const gapRaw = series([100, 99.4, 99.9, 98.7, 98.1, 97.6, 97.2, 96.8, 96.3, 88.4, 87.9, 88.2], 3.5);
+const GAP_AT = 9;
+// After the gap the floor close fills past the budget: the account's actual loss, not the model's.
+const gap = gapRaw.map((p, i) => (i >= GAP_AT ? { ...p, pnl: -settlement.loss, hedge: 0, delta: 0, risk: settlement.loss / B } : p));
+const last = <T,>(a: T[]) => a[a.length - 1]!;
+
+const scenarios = [
+  {
+    key: "rally",
+    label: "Rally",
+    caption: "Spot rises to 108 by day 2: delta grows, so the engine adds to the long hedge.",
+    pts: rally,
+    range: [96.5, 109.5],
+    gapAt: -1,
+    duration: 6800,
+    log: [
+      { f: 0.08, t: `quote authorized · hedge opened +${callQuote.hedgeUnits.toFixed(2)} units` },
+      { f: 0.42, t: "rebalance · drift above 5% of q" },
+      { f: 0.7, t: `hedge +${callQuote.hedgeUnits.toFixed(2)} → +${last(rally).hedge.toFixed(2)} units` },
+      { f: 0.96, t: "floor check every 3 s · no band near" },
+    ],
+  },
+  {
+    key: "drift",
+    label: "Drift",
+    caption: "Spot slides to 96 by day 3: delta falls, so the engine trims the hedge and the loss counts against the budget.",
+    pts: drift,
+    range: [94.6, 101.4],
+    gapAt: -1,
+    duration: 6800,
+    log: [
+      { f: 0.08, t: `quote authorized · hedge opened +${callQuote.hedgeUnits.toFixed(2)} units` },
+      { f: 0.4, t: "rebalance · drift above 5% of q" },
+      { f: 0.72, t: `hedge +${callQuote.hedgeUnits.toFixed(2)} → +${last(drift).hedge.toFixed(2)} units` },
+      { f: 0.96, t: `risk used ${(last(drift).risk * 100).toFixed(0)}% · 70% band armed` },
+    ],
+  },
+  {
+    key: "gap",
+    label: "Gap",
+    caption: `An overnight gap jumps the loss past every band. The floor closes reduce-only and the fill lands ${usd(settlement.overrun, 0)} past the budget: the budget is a target, not a guarantee.`,
+    pts: gap,
+    range: [86, 101.8],
+    gapAt: GAP_AT,
+    duration: 8200,
+    log: [
+      { f: 0.08, t: `quote authorized · hedge opened +${callQuote.hedgeUnits.toFixed(2)} units` },
+      { f: 0.5, t: "rebalance · trim as delta falls" },
+      { f: 0.83, t: "gap · jump past 70% and 90%: both bands consumed" },
+      { f: 0.88, t: "97% reached · reason latched: floor · close reduce-only" },
+      { f: 0.94, t: `E₀ $220 → final equity ${usd(settlement.withdrawable, 0)} · overrun ${usd(settlement.overrun, 0)}` },
+      { f: 0.99, t: `settled · ${usd(settlement.withdrawable, 0)} USDC withdrawable` },
+    ],
+  },
+];
+const data = JSON.stringify(scenarios);
+---
+
+<section class="container-x relative pb-8">
+  <div class="pointer-events-none absolute left-1/2 -top-48 -z-10 h-[620px] w-[100vw] -translate-x-1/2 [background:radial-gradient(48%_50%_at_50%_40%,rgb(255_255_255/0.05),rgb(255_255_255/0.02)_45%,transparent_72%)]" aria-hidden="true"></div>
+  <div class="frame glow overflow-hidden" data-demo data-scenarios={data} data-reveal>
+    <div class="window-bar">
+      <span class="window-dots"><i></i><i></i><i></i></span>
+      <span class="hidden sm:inline">live demo · illustration with fixed inputs</span>
+      <span class="sm:hidden">live demo</span>
+      <div role="tablist" aria-label="Scenario" class="ml-auto flex gap-1">
+        {
+          scenarios.map((s, i) => (
+            <button
+              role="tab"
+              type="button"
+              data-tab={i}
+              aria-selected={i === 0 ? "true" : "false"}
+              class="relative overflow-hidden rounded-md px-2.5 py-1 text-[11px] uppercase tracking-[0.08em] text-text-3 transition-colors hover:text-text-2 aria-selected:bg-accent-soft aria-selected:text-accent"
+            >
+              {s.label}
+              <span data-tab-prog class="absolute inset-x-1 bottom-0 h-px origin-left bg-white/70" style="transform:scaleX(0)" aria-hidden="true" />
+            </button>
+          ))
+        }
+      </div>
+    </div>
+    <div class="grid gap-0 md:grid-cols-[300px_1fr]">
+      <div class="border-b border-line p-6 md:border-b-0 md:border-r">
+        <div class="flex items-center justify-between">
+          <span class="eyebrow">Ticket</span>
+          <span class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-text-3"><span data-state-dot class="live-dot"></span><span data-state>active</span></span>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="chip chip-up">↑ Up · call</span>
+          <span class="chip">7 days</span>
+          <span class="chip">K 100</span>
+        </div>
+        <div class="mt-5 font-mono text-[13px]">
+          <div class="row-line"><span class="text-text-3">Loss budget</span><span>$100.00</span></div>
+          <div class="row-line"><span class="text-text-3">Option units q</span><span>{q.toFixed(2)}</span></div>
+          <div class="row-line"><span class="text-text-3">Opening hedge</span><span class="text-up">+{callQuote.hedgeUnits.toFixed(2)}</span></div>
+          <div class="row-line"><span class="text-text-3">Face notional F</span><span>{usd(callQuote.notional)}</span></div>
+          <div class="row-line"><span class="text-text-3">Engine fee, prepaid</span><span>{usd(callQuote.engineFeeUsd)}</span></div>
+        </div>
+      </div>
+      <div class="min-w-0 p-6">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <p data-caption class="max-w-lg text-[15px] leading-6 text-text-2">{scenarios[0]!.caption}</p>
+          <span data-pnl class="chip chip-up tabular-nums">+$0.00 model</span>
+        </div>
+        <div class="mt-5 grid gap-6 lg:grid-cols-[1fr_250px]">
+          <div class="relative">
+            <svg viewBox="0 0 600 180" class="block h-auto w-full overflow-visible" aria-hidden="true">
+              <defs>
+                <linearGradient id="demo-fill" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".1"></stop>
+                  <stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              {[0, 1, 2, 3].map((i) => <line x1="0" x2="600" y1={22 + i * 45} y2={22 + i * 45} stroke="rgba(255,255,255,.05)" />)}
+              <line data-k x1="0" x2="600" stroke="rgba(242,243,245,.32)" stroke-dasharray="2 5"></line>
+              <text data-k-label x="596" text-anchor="end" fill="#9ba1ab" font-family="Geist Mono Variable, monospace" font-size="11">K 100</text>
+              <path data-fill fill="url(#demo-fill)"></path>
+              <polyline data-line fill="none" stroke="#f2f3f5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></polyline>
+              <g data-gap opacity="0">
+                <line data-gap-line stroke="#ff6b6b" stroke-dasharray="3 3" stroke-width="1.25"></line>
+                <text data-gap-label fill="#ff6b6b" font-family="Geist Mono Variable, monospace" font-size="11">gap</text>
+              </g>
+              <circle data-head r="9" fill="#ffffff" fill-opacity=".12"></circle>
+              <circle data-head-core r="3.5" fill="#ffffff"></circle>
+            </svg>
+            <div class="mt-2 flex justify-between font-mono text-[11px] text-text-3"><span>day 0</span><span data-day>day 0.0</span></div>
+          </div>
+          <div class="flex flex-col gap-5 font-mono text-[12px]">
+            <div>
+              <div class="flex justify-between text-text-3"><span>Signed hedge</span><span data-hedge-note>Δ 0.52</span></div>
+              <div data-hedge class="mt-1 text-[22px] tabular-nums text-text">+11.82</div>
+            </div>
+            <div>
+              <div class="flex justify-between text-text-3"><span>Risk budget used <span data-risk class="ml-1 tabular-nums text-text">0%</span></span><span data-band="2" class="transition-colors">97% → close</span></div>
+              <div class="relative mt-2.5 h-2 rounded-full bg-white/[0.06]">
+                <div data-risk-bar class="absolute inset-y-0 left-0 w-0 rounded-full bg-white"></div>
+                <div data-overrun class="absolute inset-y-0 left-full w-0 rounded-r-full bg-[repeating-linear-gradient(135deg,#ff6b6b_0_3px,rgba(255,107,107,.35)_3px_6px)]"></div>
+                {[70, 90, 97].map((b) => <i data-band-tick class="absolute -top-1 h-4 w-px bg-white/35 transition-colors" style={`left:${b}%`} />)}
+              </div>
+              <div class="relative mt-2 h-4 text-[10.5px] text-text-3">
+                <span data-band="0" class="absolute -translate-x-1/2 transition-colors" style="left:70%">70%</span>
+                <span data-band="1" class="absolute -translate-x-1/2 transition-colors" style="left:90%">90%</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between border-t border-line pt-4 text-text-3">
+              <span>Floor checks · every 3 s</span>
+              <span class="flex items-center gap-2"><span data-checks class="tabular-nums text-text-2">0</span><span data-check-dot class="h-1.5 w-1.5 rounded-full bg-up"></span></span>
+            </div>
+          </div>
+        </div>
+        <ol data-log class="mt-5 flex min-h-[118px] flex-col gap-1.5 border-t border-line pt-4 font-mono text-[12px] text-text-2" aria-hidden="true"></ol>
+        <p data-live class="sr-only" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <p class="mt-3 text-[12px] text-text-3">Model values on fixed inputs, not a backtest or a promise of results. <a class="link" href="/legal/risk">Risk disclosure</a></p>
+</section>
+
+<script>
+  import { mountDemo } from "../../scripts/demo";
+  const root = document.querySelector<HTMLElement>("[data-demo]");
+  if (root) mountDemo(root);
+</script>

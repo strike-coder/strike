@@ -1,0 +1,28 @@
+---
+import { NETWORKS } from "../../lib/site";
+import CopyField from "./CopyField.astro";
+interface Props {
+  env: "mainnet";
+}
+const { env } = Astro.props;
+---
+
+<div class="not-prose flex flex-col gap-4">
+  {
+    NETWORKS[env].map((n) => (
+      <div class="card px-5 py-3">
+        <div class="flex items-center justify-between py-2">
+          <span class="text-[15px] text-text">{n.name}</span>
+          <span class="chip">{n.chainId ? `chain ${n.chainId}` : "order book"}</span>
+        </div>
+        {n.chainId && <CopyField label="Chain ID" value={String(n.chainId)} />}
+        <CopyField label={n.chainId ? "RPC" : "API"} value={n.rpc} />
+        <CopyField label="Explorer" value={n.explorer} href={n.explorer} />
+        <div class="flex gap-3 py-2.5 text-[14px]">
+          <span class="w-40 shrink-0 text-text-2">Holds</span>
+          <span class="text-text-2">{n.holds}</span>
+        </div>
+      </div>
+    ))
+  }
+</div>

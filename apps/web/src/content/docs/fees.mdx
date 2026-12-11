@@ -1,0 +1,58 @@
+---
+title: Fees
+description: Every charge on a STRIKE position, what it pays for, what comes back and how discounts stack.
+group: Concepts
+order: 4
+---
+
+import FeeTable from "../../components/docs/FeeTable.astro";
+import Callout from "../../components/docs/Callout.astro";
+import { callQuote, day2, usd, PARAMS } from "../../lib/example";
+
+Every charge is in USDC and appears on the quote as its own line. Variable costs are marked as variable. The figures below use the worked example (S = K = $100, σ = 80%, 7 days, $100 budget).
+
+<FeeTable />
+
+## Risk budget
+
+The {usd(callQuote.budget)} budget is part of the trading deposit. It is what the model allows you to lose; whatever equity remains at settlement is yours to withdraw. See [Budget and floor](/docs/budget-and-floor).
+
+## Margin
+
+Collateral for the perp hedge: F ÷ {PARAMS.leverage}, or {usd(callQuote.margin)} in the example. It is refundable: it stays in your account and is withdrawn with your equity.
+
+## Cushion
+
+A fixed {usd(callQuote.cushion)} buffer for fills and funding, also refundable.
+
+## Opening fee
+
+{PARAMS.openingFeeBps} bps of F, charged once on the first confirmed fill: {usd(callQuote.openingFee)} in the example. It funds the treasury's operations and is not used for buybacks.
+
+## Engine fee
+
+{PARAMS.engineFeeBpsPerDay} bps of entry F per 24 hours, prepaid for the whole term into escrow: {usd(callQuote.engineFeeUsd)} for 7 days in the example. It accrues hourly and the unused part is refunded at settlement. Close on day 2 of 7 and {usd(day2.refund)} comes back.
+
+Engine fees are sent in daily batches from HyperEVM to Elysium: 80% buys STRIKE and burns it, and 20% goes to stakers in USDC.
+
+## Account setup
+
+Each position account is its own account on Hyperliquid. The first deposit into a new account pays Hyperliquid's one-time activation fee of 1 USDC; Hyperliquid takes it from the deposit itself. Quotes for a new account add it as a separate line, **Hyperliquid account setup**, so the equity your position trades with is what the quote shows. It is not refundable, and STRIKE keeps none of it.
+
+## Discounts
+
+Staking tiers take {PARAMS.tierDiscountsPct.slice(1).join(", ")}% off the engine fee. There is no other discount: the engine fee is always paid in USDC.
+
+## Gas
+
+Each step costs a little HYPE on the network it runs on: account creation, funding, authorization, close and withdrawal on HyperEVM. Staking runs on Elysium and needs a little HYPE there too.
+
+<span id="variable"></span>
+
+## Variable costs
+
+Venue trading fees, slippage and funding are paid from the trading deposit as they happen. They are variable, so the quote shows them as such rather than as a number. In sim mode the engine applies a published cost model (taker fee and slippage in basis points) and Hyperliquid's funding.
+
+<Callout tone="info" title="Test values">
+Every rate here is a whitepaper test value pending calibration. The live values come from the deployment manifest, never from this page.
+</Callout>

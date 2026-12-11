@@ -1,0 +1,54 @@
+---
+title: FAQ
+description: Short answers about trading, costs, the budget, the token and the app.
+group: Help
+order: 1
+---
+
+## Trading
+
+### Do I need STRIKE to trade?
+
+No. Every charge is in USDC. STRIKE is optional: staking it earns a share of engine fees in USDC and a discount on the engine fee.
+
+### Which markets and terms are available?
+
+Calls and puts on 28 Hyperliquid perps, from BTC, ETH, SOL and HYPE to DeFi, AI and meme tokens, with 1-, 7- and 30-day terms, budgets from $20 and strikes from 90% to 110% of spot. Other markets and terms exist behind flags and open only once their launch criteria pass.
+
+### Why was my quote refused?
+
+Each refusal names its reason: most often the notional cap (F above 25 × the budget), a missing hourly oracle reading or a stale price. See [Pricing and volatility](/docs/pricing#why-a-quote-can-be-refused).
+
+### Why did my quote expire?
+
+Quotes are signed with a 90-second deadline so a position never opens at stale prices. Refresh it and authorize the new one.
+
+### Can I close before expiry?
+
+Yes. Request a close on the position page at any time; the hedge is flattened reduce-only and the unused engine fee is refunded.
+
+## Risk
+
+### Can I lose more than my budget?
+
+Yes, in some cases. The floor closes at 97% of the budget, but gaps, thin order books or delayed closes can push the final loss past it. You receive the account's actual equity, so the budget is a target, not a guarantee.
+
+## Token
+
+### Where is the STRIKE address?
+
+STRIKE has not launched yet. The address appears in the CA badge and on the token page only after a verified launch. Until then, any token that claims to be STRIKE is not ours.
+
+### What does the engine fee do for STRIKE?
+
+80% of engine fees buys STRIKE in its pool and burns it; 20% goes to stakers in USDC.
+
+## Using the app
+
+### Is this real money?
+
+Yes. Positions use Circle USDC on HyperEVM and trade real perps on Hyperliquid. The most you can lose is your budget plus fees and the one-time $1 account setup, except in a gap fast enough to jump the floor.
+
+### My transaction fails with "wrong network"
+
+The app names the network for each step and asks your wallet to switch. Approve the switch, or add HyperEVM (chain 999) from the [contracts page](/docs/contracts).

@@ -1,0 +1,114 @@
+---
+import Base from "./Base.astro";
+import Search from "../components/Search.astro";
+import { docGroups, orderedDocs, GROUP_ICONS } from "../lib/docs";
+
+interface Props {
+  title: string;
+  description: string;
+  group?: string;
+  slug?: string;
+  headings?: { depth: number; slug: string; text: string }[];
+  whitepaper?: string;
+}
+const { title, description, group, slug, headings = [], whitepaper } = Astro.props;
+const groups = await docGroups();
+const all = await orderedDocs();
+const i = slug ? all.findIndex((d) => d.id === slug) : -1;
+const prev = i > 0 ? all[i - 1] : undefined;
+const next = i >= 0 && i < all.length - 1 ? all[i + 1] : undefined;
+const toc = headings.filter((h) => h.depth === 2);
+---
+
+<Base title={title} description={description}>
+  <div class="container-x grid gap-10 py-12 lg:grid-cols-[232px_1fr] xl:grid-cols-[232px_1fr_200px]">
+    <aside class="lg:sticky lg:top-[96px] lg:max-h-[calc(100vh-120px)] lg:self-start lg:overflow-y-auto">
+      <Search />
+      <nav aria-label="Docs" class="mt-6 flex flex-col gap-6">
+        <a href="/docs" class:list={["text-[14px]", !slug ? "text-text" : "text-text-2 hover:text-text"]}>Overview</a>
+        {
+          groups.map((g) => (
+            <div>
+              <div class="eyebrow mb-2 flex items-center gap-2">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d={GROUP_ICONS[g.group]} />
+                </svg>
+                {g.group}
+              </div>
+              <ul class="flex flex-col border-l border-line">
+                {g.docs.map((d) => (
+                  <li>
+                    <a
+                      href={`/docs/${d.id}`}
+                      aria-current={d.id === slug ? "page" : undefined}
+                      class:list={["-ml-px block border-l py-1.5 pl-3 text-[14px]", d.id === slug ? "border-accent text-text" : "border-transparent text-text-2 hover:text-text"]}
+                    >
+                      {d.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </aside>
+
+    <article class="min-w-0 max-w-[760px]">
+      {
+        slug && (
+          <nav aria-label="Breadcrumb" class="font-mono text-[12px] text-text-3">
+            <a href="/docs" class="hover:text-text">Docs</a> <span aria-hidden="true">/</span> <span>{group}</span>
+          </nav>
+        )
+      }
+      <slot name="header">
+        <h1 class="t-h1 mt-4">{title}</h1>
+        <p class="t-lead mt-4 !text-[18px] !leading-8">{description}</p>
+      </slot>
+      <div class="prose mt-10">
+        <slot />
+      </div>
+      {
+        slug && (
+          <>
+            <p class="mt-12 font-mono text-[11px] text-text-3">Describes STRIKE Protocol Whitepaper {whitepaper}. Rates are test values pending calibration.</p>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              {prev ? (
+                <a href={`/docs/${prev.id}`} class="card block p-5 hover:border-line-strong">
+                  <div class="eyebrow">← Previous</div>
+                  <div class="mt-2 text-[15px] text-text">{prev.data.title}</div>
+                </a>
+              ) : (
+                <span />
+              )}
+              {next && (
+                <a href={`/docs/${next.id}`} class="card block p-5 text-right hover:border-line-strong">
+                  <div class="eyebrow">Next →</div>
+                  <div class="mt-2 text-[15px] text-text">{next.data.title}</div>
+                </a>
+              )}
+            </div>
+          </>
+        )
+      }
+    </article>
+
+    {
+      toc.length > 1 && (
+        <aside class="hidden xl:sticky xl:top-[96px] xl:block xl:self-start">
+          <div class="eyebrow mb-3">On this page</div>
+          <ul class="flex flex-col gap-2 text-[13px]">
+            {toc.map((h) => (
+              <li>
+                <a href={`#${h.slug}`} class="text-text-2 hover:text-text">
+                  {h.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )
+    }
+  </div>
+</Base>

@@ -1,0 +1,57 @@
+---
+/**
+ * Mainnet contracts straight from the signed deployment manifest bundled with the API Worker, so the docs and
+ * the app always list the same addresses.
+ */
+import manifest from "../../../../../workers/api/src/manifests/mainnet.json";
+import { NETWORKS } from "../../lib/site";
+
+const labels: Record<string, { name: string; purpose: string }> = {
+  usdcCircle: { name: "USDC (Circle)", purpose: "Deposits, engine fees and withdrawals" },
+  hlAccountFactory: { name: "HyperAccountFactory", purpose: "One account per position, each its own Hyperliquid account; checks signed quotes" },
+  hlFeeEscrow: { name: "FeeEscrowRef", purpose: "Prepaid engine fee per position; unused fee returns at settlement" },
+  staking: { name: "StakingRef", purpose: "Stake STRIKE for a fee tier; USDC and STRIKE reward streams" },
+};
+const explorer = (chainId: number) => NETWORKS.mainnet.find((n) => n.chainId === chainId)?.explorer ?? "";
+const rows = Object.entries(manifest.contracts as Record<string, { chainId: number; address: string; version: string; abiHash: string }>);
+---
+
+<div class="not-prose">
+  <div class="mb-3 flex flex-wrap items-center gap-2 font-mono text-[12px] text-text-3">
+    <span class="chip chip-accent">{manifest.version}</span>
+    <span>{manifest.label}</span>
+  </div>
+  <div class="card overflow-x-auto">
+    <table class="w-full text-[13px]">
+      <thead class="bg-bg-inset font-mono text-[11px] uppercase tracking-[0.08em] text-text-3">
+        <tr>
+          <th class="px-4 py-2.5 text-left font-medium">Contract</th>
+          <th class="px-4 py-2.5 text-left font-medium">Chain</th>
+          <th class="px-4 py-2.5 text-left font-medium">Address</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map(([key, c]) => (
+            <tr class="border-t border-line align-top">
+              <td class="px-4 py-3">
+                <div class="text-text">{labels[key]?.name ?? key}</div>
+                <div class="mt-0.5 text-[12px] text-text-3">{labels[key]?.purpose}</div>
+              </td>
+              <td class="px-4 py-3 font-mono text-text-2">{c.chainId}</td>
+              <td class="px-4 py-3">
+                <a class="font-mono text-[12px] text-text-2 hover:text-text" href={`${explorer(c.chainId)}/address/${c.address}`} target="_blank" rel="noreferrer">
+                  {c.address}
+                </a>
+                <div class="mt-0.5 font-mono text-[11px] text-text-3">
+                  {c.version} · ABI {c.abiHash.slice(0, 10)}…
+                </div>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-3 text-[12px] text-text-3">Manifest signed by {manifest.signature.signer} · digest {manifest.signature.digest.slice(0, 18)}…</p>
+</div>

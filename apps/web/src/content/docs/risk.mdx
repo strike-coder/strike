@@ -1,0 +1,30 @@
+---
+title: Risk summary
+description: The main ways a STRIKE position can turn out worse than its model, in short. The full disclosure is linked below.
+group: Trust and safety
+order: 1
+---
+
+import Callout from "../../components/docs/Callout.astro";
+
+This page summarizes the [risk disclosure](/legal/risk). Read the full disclosure before you authorize a quote; the app asks you to accept it once per disclosure version.
+
+## Losses can exceed the budget
+
+The engine trims size at 70% and 90% of the budget lost and closes at 97%, but a price gap, a thin order book, a delayed keeper or a venue outage can push the final loss past the budget. You receive the account's actual equity.
+
+## The payoff chart is a model
+
+The ticket's payoff chart shows the idealized value at expiry. Your result comes from real fills, fees and funding, and the hedge tracks the model only approximately (tracking error is published on the Stats page).
+
+## Smart contracts and infrastructure
+
+Contracts can have bugs, and no review removes that risk. Hyperliquid, HyperEVM, Elysium, the token's launch platform and Cloudflare can each fail or change. If the STRIKE API is down, close and withdraw remain available on chain.
+
+## The token
+
+STRIKE is not needed to trade and its price can fall to zero. The launch platform's contracts carry their own risks. Only one address is official: the one shown on this site after a verified launch.
+
+<Callout tone="risk" title="Not advice">
+Nothing on this site is investment, legal or tax advice. Only trade with money you can afford to lose.
+</Callout>

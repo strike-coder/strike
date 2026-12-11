@@ -1,0 +1,23 @@
+---
+/** Section heading whose lines rise out of a mask as it scrolls into view; the last line takes the muted tone. */
+interface Props {
+  lines: string[];
+  as?: "h1" | "h2";
+  size?: "display" | "h2";
+  class?: string;
+  /** Extra delay before the first line, in ms. */
+  delay?: number;
+  tone?: boolean;
+}
+const { lines, as: Tag = "h2", size = "h2", class: cls, delay = 0, tone = true } = Astro.props;
+---
+
+<Tag class:list={[size === "display" ? "t-display" : "t-h2", tone && "two-tone", "rl", cls]} style={delay ? `--d:${delay}ms` : undefined}>
+  {
+    lines.map((l, i) => (
+      <span class="rl-line">
+        <span style={`--i:${i}`}>{l}</span>
+      </span>
+    ))
+  }
+</Tag>

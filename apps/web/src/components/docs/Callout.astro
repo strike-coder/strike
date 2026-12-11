@@ -1,0 +1,18 @@
+---
+interface Props {
+  tone?: "info" | "warn" | "risk";
+  title?: string;
+}
+const { tone = "info", title } = Astro.props;
+const styles = {
+  info: "border-line-strong bg-white/[0.03]",
+  warn: "border-[rgb(245_184_75/0.35)] bg-[rgb(245_184_75/0.06)]",
+  risk: "border-[rgb(255_107_107/0.35)] bg-[rgb(255_107_107/0.06)]",
+}[tone];
+const label = { info: "text-accent", warn: "text-warn", risk: "text-down" }[tone];
+---
+
+<div class:list={["not-prose rounded-xl border px-5 py-4 text-[15px] leading-7 text-text-2", styles]}>
+  {title && <div class:list={["mb-1 font-mono text-[11px] uppercase tracking-[0.08em]", label]}>{title}</div>}
+  <slot />
+</div>

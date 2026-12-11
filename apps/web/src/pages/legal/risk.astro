@@ -1,0 +1,43 @@
+---
+import Legal from "../../layouts/Legal.astro";
+const sections = [
+  {
+    title: "Losses can exceed the budget",
+    body: [
+      "Your loss budget sizes the position and drives the floor: the engine trims size at 70% and 90% of the budget lost and closes at 97%. It cannot enforce the budget in every market. Price gaps, thin order books, venue outages, oracle delays or a slow close can push the final loss past the budget.",
+      "You receive the account's actual equity after the hedge closes. If that is below your budget, you lose more than the budget. Nothing pays back a loss past the budget.",
+    ],
+  },
+  {
+    title: "The payoff chart is a model",
+    body: [
+      "The ticket's payoff chart shows an idealized value at expiry from the pricing model. Your result comes from real fills, trading fees, slippage and funding. The hedge tracks the model only approximately; tracking error is published on the Stats page.",
+    ],
+  },
+  {
+    title: "Pricing and volatility",
+    body: [
+      "Quotes use Black–Scholes with zero carry on realized volatility from the last 168 hourly returns, marked up 10%. Realized volatility can understate future moves. Rates and caps can change through a new signed manifest.",
+    ],
+  },
+  {
+    title: "Smart contracts and networks",
+    body: [
+      "Smart contracts can contain bugs, and no review removes that risk. Hyperliquid, HyperEVM, Elysium, the token's launch platform, wallet software and hosting providers can fail, change or be attacked.",
+      "If the STRIKE website is unavailable, you can still call your position account's close and withdraw functions on chain.",
+    ],
+  },
+  {
+    title: "The STRIKE token",
+    body: [
+      "STRIKE is not needed to trade. Its price can fall to zero and its liquidity can be thin. The launch platform's contracts carry their own risks. Fake tokens and look-alike sites exist: trust only the address shown on this site after a verified launch.",
+    ],
+  },
+  {
+    title: "Not advice",
+    body: ["Nothing on the STRIKE website, docs or app is investment, legal or tax advice. Only use money you can afford to lose, and check the rules where you live."],
+  },
+];
+---
+
+<Legal title="Risk disclosure" description="How a STRIKE position can turn out worse than its model." updated="8 December 2026" sections={sections} />

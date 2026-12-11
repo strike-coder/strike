@@ -1,0 +1,45 @@
+---
+title: Staking and tiers
+description: Stake STRIKE on Elysium for USDC rewards and fee-discount tiers.
+group: Concepts
+order: 6
+---
+
+import Callout from "../../components/docs/Callout.astro";
+import { PARAMS } from "../../lib/example";
+
+Staking runs on Elysium. It opens on mainnet only after STRIKE launches and the deployment manifest binds the staking contract to the verified token address.
+
+## What stakers receive
+
+| Benefit | Source |
+| --- | --- |
+| USDC rewards | 20% of every engine-fee batch, streamed to stakers pro rata |
+| Launch incentive | A fixed STRIKE amount streamed over 26 weeks, set before staking opens |
+| Fee discounts | A tier discount on the engine fee |
+
+## Tiers
+
+| Tier | Staked | Discount |
+| --- | --- | --- |
+| 1 | 10,000 STRIKE | {PARAMS.tierDiscountsPct[1]}% |
+| 2 | 50,000 STRIKE | {PARAMS.tierDiscountsPct[2]}% |
+| 3 | 250,000 STRIKE | {PARAMS.tierDiscountsPct[3]}% |
+
+Tiers apply on HyperEVM through a daily tier snapshot sent from Elysium; a quote uses the last valid snapshot.
+
+## Unstaking
+
+Requesting an unstake moves the amount into a 7-day cooldown (decision DEC-15). Tokens in cooldown earn nothing and count toward no tier. A new request restarts the cooldown for the whole cooling amount. When it ends, withdraw the tokens to your wallet.
+
+## Actions
+
+1. Approve STRIKE for the staking contract, then stake.
+2. Claim USDC, the launch incentive and STRIKE rewards at any time.
+3. Request unstake, wait out the cooldown, then withdraw.
+
+Each action costs a little HYPE on Elysium.
+
+<Callout tone="info" title="Not needed to trade">
+You never need STRIKE or a stake to trade on STRIKE. Staking only changes what you pay and what you earn.
+</Callout>

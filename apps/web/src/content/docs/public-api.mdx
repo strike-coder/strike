@@ -1,0 +1,64 @@
+---
+title: Public API
+description: Read-mostly REST endpoints for config, markets, quotes, positions, staking and stats.
+group: Developers
+order: 3
+---
+
+import Callout from "../../components/docs/Callout.astro";
+
+The API lives under `/api/v1` on each app host. Every response says where its numbers came from (`source`) and when (`asOf`); records read from chain carry their `finality` (provisional or finalized). Errors return `code`, `message` and `details`.
+
+| Environment | Base URL |
+| --- | --- |
+| Mainnet | `https://api.trystrike.pro/api/v1` |
+
+These are temporary hosts until the domain is chosen.
+
+## Config and health
+
+| Method and path | Returns |
+| --- | --- |
+| `GET /config` | Environment, engine mode, active manifest, parameters, flags and the token record |
+| `GET /manifest` | The active signed deployment manifest |
+| `GET /health` | Chain heads, venue API status, oracle age, indexer lag and engine status |
+| `GET /token` | The token record and, after the reveal, its market data |
+
+## Markets and quotes
+
+| Method and path | Returns |
+| --- | --- |
+| `GET /markets` | Mark, oracle, 24h change, funding, open interest and σ with its observation count |
+| `GET /markets/:symbol/candles?interval=15m` | Candles (15m, 1h, 4h, 1d) |
+| `GET /markets/:symbol/vol` | σ, the observation window and the estimator version |
+| `GET /markets/:symbol/grid?side=call&budget=100` | The term × strike grid |
+| `POST /quotes` | Prices a ticket; returns cost lines, model detail, the signed quote and the actions per network |
+| `GET /quotes/:id` | A stored quote |
+
+```bash
+curl -s -X POST https://api.trystrike.pro/api/v1/quotes \
+  -H 'content-type: application/json' \
+  -d '{"market":"BTC","side":"call","strike":52000,"termDays":7,"budget":100,"venue":"hl"}'
+```
+
+Without an `owner`, the quote is priced but not signed.
+
+## Positions and activity
+
+| Method and path | Returns |
+| --- | --- |
+| `GET /positions?owner=0x…&state=open` | A wallet's positions (`open` or `closed`) |
+| `GET /positions/:id` | Detail with timeline, engine decisions, fills and ledger |
+| `GET /positions/:id/receipt` | The receipt as JSON |
+| `GET /activity?owner=0x…&kind=chain` | Activity log (`chain`, `decision`, `fill`) |
+
+## Staking and stats
+
+| Method and path | Returns |
+| --- | --- |
+| `GET /stake/overview`, `GET /stake/:address` | Staking totals, tiers and a wallet's stake |
+| `GET /stats/summary`, `/stats/fee-batches`, `/stats/burns`, `/stats/latest` | Protocol statistics |
+
+<Callout tone="info" title="Limits">
+Quotes are rate-limited. Public reads are cached at the edge for a few seconds, so poll no faster than the `asOf` you receive changes.
+</Callout>

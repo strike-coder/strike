@@ -1,0 +1,46 @@
+---
+title: STRIKE token
+description: The STRIKE token, its three utilities, how its address is revealed and how to avoid fakes.
+group: Concepts
+order: 7
+---
+
+import TokenCard from "../../components/docs/TokenCard.astro";
+import Callout from "../../components/docs/Callout.astro";
+
+<TokenCard />
+
+## Launch
+
+STRIKE launches on Elysium (chain 99901), where HYPE pays gas and is the trading currency.
+
+| Item | Detail |
+| --- | --- |
+| Supply | 1,000,000,000 tokens minted at launch; the supply never grows |
+| Market | A STRIKE/HYPE pool on Elysium |
+| Price | STRIKE/HYPE in the pool × HYPE/USD |
+| Trading fee | The launch platform's fees apply to pool trades |
+
+## Three utilities
+
+1. **Buy-and-burn.** 80% of engine fees buys STRIKE in its pool and burns it, in daily batches. When the STRIKE market is stale or too thin, the burn share waits in a queue with its reason shown.
+2. **USDC staking rewards.** 20% of engine fees goes to stakers in USDC, plus a 26-week launch incentive.
+3. **Fee-discount tiers.** Stakers get 5%, 10% or 15% off the engine fee.
+
+None of them is needed to trade: every charge is paid in USDC, and the protocol, not the trader, buys STRIKE with engine fees.
+
+## How the address is revealed
+
+Until launch, every page shows "CA: soon" and no address, price or buy link. On launch day an admin pastes the address from the launch transaction into the admin console, and it is published only if every check passes:
+
+- Bytecode exists on Elysium.
+- The ERC-20 name, symbol and decimals read correctly.
+- Total supply matches the 1,000,000,000 launch supply, less any burns.
+- The launch platform lists the token with its HYPE pool.
+- The address is not on the deny-list.
+
+The badge, this page and the token page then switch within a minute. Token features (staking, tier discounts and burn statistics) switch on only when the deployment manifest binds those contracts to the verified address.
+
+<Callout tone="warn" title="Avoid fakes">
+Trust only the address shown on this site and on STRIKE's official channels. Before launch, any token that claims to be STRIKE is not ours.
+</Callout>

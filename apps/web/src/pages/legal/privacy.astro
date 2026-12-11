@@ -1,0 +1,37 @@
+---
+import Legal from "../../layouts/Legal.astro";
+const sections = [
+  {
+    title: "What we collect",
+    body: [
+      "Your public wallet address when you connect it, sign in or request a quote, and the public on-chain records your transactions create.",
+      "A one-way hash of your IP address for rate limits and abuse checks on quotes. We do not store the IP address itself.",
+      "If you sign in with your wallet, a session cookie that holds your address and an expiry. It is HttpOnly and lasts at most 24 hours.",
+    ],
+  },
+  {
+    title: "What we do not collect",
+    body: ["No names, emails or phone numbers. No keys or recovery phrases, ever. No third-party advertising or tracking scripts."],
+  },
+  {
+    title: "Analytics",
+    body: ["We plan to use cookieless Cloudflare Web Analytics and funnel counts (quote, open, close, withdraw) keyed by hashed wallet identifiers. They tell us where the app is hard to use, not who you are."],
+  },
+  {
+    title: "Public data",
+    body: [
+      "Blockchains are public. Your positions and stakes are visible to anyone who looks at the contracts, and the Stats page lists recent positions with shortened owner addresses. We cannot erase on-chain records.",
+    ],
+  },
+  {
+    title: "Where it is processed",
+    body: ["The website, app and API run on Cloudflare. Market data comes from Hyperliquid's public API and token data from the launch platform's public API; your browser may contact public network RPC endpoints directly."],
+  },
+  {
+    title: "Retention and requests",
+    body: ["Rate-limit hashes are kept for as long as needed to prevent abuse. Contact details for privacy requests will be published with the counsel-approved version."],
+  },
+];
+---
+
+<Legal title="Privacy" description="What the STRIKE website and app collect, and what they never collect." updated="8 December 2026" sections={sections} />
