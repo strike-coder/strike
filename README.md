@@ -2,6 +2,8 @@
 
 **Pick a direction. Budget the risk.**
 
+![The STRIKE landing page: pick a direction, budget the risk](docs/hero.png)
+
 STRIKE turns a Hyperliquid perpetual future into a synthetic call or put. You pick a market, a direction, a strike, a term and the most you are willing to lose in USDC. A dedicated on-chain account then holds the option's delta in the perp until expiry, until you close it, or until the budget floor is reached. When it ends, you withdraw the account's actual equity in USDC.
 
 - Website and docs: [trystrike.pro](https://trystrike.pro)
